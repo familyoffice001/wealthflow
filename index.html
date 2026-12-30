@@ -1,0 +1,2755 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta name="scenario-base" content="https://familyoffice001.github.io/wealthflow">
+  <title>WealthFlow | 財富現金流規劃</title>
+  <meta name="description" content="WealthFlow 是獨立、中立的複利增值與長期現金流規劃工具，適用於退休、財富累積、財務自由、家庭現金流及資產傳承。">
+  <meta name="application-name" content="WealthFlow">
+  <meta name="theme-color" content="#143e31">
+  <link rel="icon" type="image/png" sizes="64x64" href="./wealthflow-favicon-v1.png">
+  <link rel="canonical" href="https://familyoffice001.github.io/wealthflow/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WealthFlow">
+  <meta property="og:title" content="WealthFlow | 財富現金流規劃">
+  <meta property="og:description" content="讓時間累積財富，讓財富創造現金流。 WealthFlow 是獨立、中立的複利增值與長期現金流規劃工具，適用於退休、財富累積、財務自由、家庭現金流及資產傳承。">
+  <meta property="og:url" content="https://familyoffice001.github.io/wealthflow/">
+  <meta property="og:image" content="https://familyoffice001.github.io/wealthflow/wealthflow-social-v2.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WealthFlow | 財富現金流規劃">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+<style>
+    :root {
+      --ink: #172820; --muted: #4e6158; --subtle: #596c62; --green: #236149;
+      --deep: #143e31; --dark: #102f26; --line: #dce5de; --paper: #fff;
+      --bg: #f3f6f1; --wash: #edf4eb; --lime: #d9efa9; --warn: #8b402d;
+      --radius: 18px;
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      font-synthesis: none;
+      font-variant-numeric: tabular-nums;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-width: 280px; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    button, select { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible,
+    summary:focus-visible, canvas:focus-visible, .table-wrap:focus-visible {
+      outline: 2px solid #307659; outline-offset: 3px;
+    }
+    [hidden] { display: none !important; }
+    .frame { width: min(1320px, calc(100% - 80px)); margin-inline: auto; }
+    .bar { background: #fcfdfb; border-bottom: 1px solid var(--line); }
+    .bar .frame { display: flex; align-items: center; justify-content: space-between; min-height: 61px; gap: 20px; }
+    .bar-title { display: flex; gap: 12px; align-items: center; font-weight: 700; font-size: 14px; white-space: nowrap; }
+    .bar-title i { display: block; width: 4px; height: 17px; border-radius: 4px; background: #4d805b; }
+    nav { display: flex; align-items: center; gap: clamp(12px, 2.8vw, 39px); }
+    nav a { color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; padding: 13px 0; }
+    nav a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 5px; }
+    main { padding-bottom: 32px; }
+    .intro { padding: 34px 0 26px; display: flex; align-items: end; justify-content: space-between; gap: 22px; }
+    .intro h1 { margin: 0; font-size: clamp(29px, 4.1vw, 54px); line-height: 1.14; font-weight: 750; letter-spacing: -.065em; }
+    .intro p { margin: 11px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .intro-note { color: var(--green); font-size: 12px; font-weight: 700; text-align: right; padding-bottom: 4px; white-space: nowrap; }
+    .indicator { display: inline-block; width: 8px; height: 8px; border-radius: 100%; background: #599268; margin-right: 7px; }
+    .top-grid { display: grid; grid-template-columns: minmax(288px, .87fr) minmax(0, 2.13fr); gap: 18px; align-items: stretch; }
+    .right-stack { display: grid; gap: 14px; min-width: 0; }
+    .card { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+    .settings { padding: 21px 22px 20px; }
+    .section-head, .settings-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+    h2, h3 { margin: 0; line-height: 1.35; }
+    h2 { font-size: 19px; letter-spacing: -.025em; }
+    h3 { font-size: 14px; }
+    .section-head p, .description, .help { margin: 5px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+    .reset { border: 1px solid var(--line); border-radius: 7px; padding: 5px 9px; font-size: 12px; white-space: nowrap; background: #fbfcfa; }
+    .reset:hover { background: var(--wash); border-color: #93b1a0; }
+    .form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 15px 11px; margin-top: 19px; }
+    .full { grid-column: 1 / -1; }
+    label, legend { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    legend { padding: 0; }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: none; }
+    .control { position: relative; display: flex; min-width: 0; align-items: center; background: #fbfcfa; border: 1px solid #cddbd1; border-radius: 8px; }
+    .control:focus-within { border-color: #599278; box-shadow: 0 0 0 2px #e3f2e9; }
+    .control:has([aria-invalid="true"]) { border-color: #b84c32; }
+    .control input, .control select { width: 100%; min-width: 0; min-height: 41px; background: transparent; border: none; border-radius: 7px; }
+    .control input { padding: 8px 10px; font-size: 15px; font-weight: 650; }
+    .control select { padding: 8px 6px 8px 9px; font-size: 13px; }
+    .control input:focus-visible, .control select:focus-visible { outline: none; }
+    .control input[readonly] { color: var(--muted); background: #f2f5f0; }
+    .suffix { padding: 0 10px; font-size: 12px; color: var(--muted); white-space: nowrap; pointer-events: none; }
+    .choices { display: grid; gap: 6px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .choices.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .choice { position: relative; margin: 0; display: block; min-width: 0; cursor: pointer; }
+    .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .choice span {
+      display: grid; place-items: center; min-height: 38px; padding: 3px 1px;
+      border: 1px solid #cfddd3; border-radius: 7px; background: #fbfcfa;
+      font-size: 13px; font-weight: 650; white-space: nowrap;
+    }
+    .choice:hover span { border-color: #779983; }
+    .choice input:checked + span { background: var(--deep); border-color: var(--deep); color: #fff; }
+    .choice input:focus-visible + span { outline: 2px solid #307659; outline-offset: 2px; }
+    .hint-box { margin-top: 15px; padding: 10px 11px; background: var(--wash); border-radius: 8px; color: #385247; font-size: 12px; line-height: 1.65; }
+    .small-error { font-size: 12px; font-weight: 650; line-height: 1.45; margin: 7px 0 0; color: var(--warn); }
+    .results { color: #fff; padding: 20px 22px 18px; border: 1px solid var(--deep); border-radius: var(--radius); background: linear-gradient(116deg, var(--dark), #174636); }
+    .results .section-head { align-items: center; margin-bottom: 13px; }
+    .results h2 { color: #e3efe7; font-size: 15px; letter-spacing: .025em; }
+    .scenario-tag { font-size: 11px; padding: 4px 8px; border: 1px solid #668a79; border-radius: 5px; white-space: nowrap; color: #f2faea; }
+    .main-results { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 10px 17px; margin: 0; }
+    .minor-results { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 10px 17px; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #477461; }
+    dt { color: var(--muted); font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+    dd { margin: 0; overflow-wrap: anywhere; }
+    .results dt { color: #d0e4d8; font-weight: 500; }
+    .main-results dd { font-size: clamp(19px, 2.35vw, 35px); font-weight: 700; letter-spacing: -.045em; line-height: 1.16; }
+    .main-results .major dd { color: var(--lime); }
+    .minor-results dd { font-size: clamp(15px, 1.5vw, 21px); font-weight: 650; line-height: 1.25; }
+    .chart-card { padding: 15px 18px 9px; }
+    .chart-card h2 { font-size: 15px; }
+    .chart-card .section-head { align-items: center; }
+    .chart-key { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .chart-key i { display: inline-block; width: 13px; height: 3px; border-radius: 4px; background: #397759; }
+    .plot { position: relative; margin-top: 6px; }
+    canvas { width: 100%; height: 171px; display: block; border-radius: 5px; }
+    .tooltip { position: absolute; z-index: 1; pointer-events: none; transform: translateY(-50%); width: max-content; max-width: 164px; padding: 5px 8px; background: var(--dark); color: white; border-radius: 5px; font-size: 11px; line-height: 1.55; overflow-wrap: anywhere; box-shadow: 0 2px 9px #16382b22; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .section { margin-top: 18px; scroll-margin-top: 15px; }
+    .comparison { padding: 19px 21px 14px; }
+    .comparison .section-head { align-items: end; margin-bottom: 11px; }
+    .unit { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .table-wrap { overflow-x: auto; border: 1px solid #e0e8e0; border-radius: 10px; }
+    table { width: 100%; min-width: 665px; border-collapse: collapse; white-space: nowrap; font-size: 13px; }
+    th, td { text-align: right; padding: 9px 12px; }
+    thead th { background: #f1f5ef; font-size: 12px; color: #3e5649; }
+    th:first-child { text-align: left; }
+    tbody tr + tr td, tbody tr + tr th { border-top: 1px solid #e9eee8; }
+    tbody tr[data-selected="true"] { background: #e9f3e7; color: #1a503a; font-weight: 700; }
+    .table-choice { display: inline-block; background: none; padding: 3px 6px; margin: 0 -6px; border: 0; border-radius: 4px; font-size: inherit; font-weight: 700; text-align: left; }
+    .table-choice:hover { background: #dcecdf; text-decoration: underline; }
+    .table-choice[aria-pressed="true"]::after { content: " · 已选"; font-size: 10px; color: #38634a; }
+    .table-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .detail-grid { display: grid; grid-template-columns: 1.14fr 1fr; gap: 16px; }
+    .detail { padding: 20px 21px 17px; }
+    .dl-list { margin: 14px 0 0; }
+    .dl-list > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 9px; padding: 8px 0; align-items: baseline; border-bottom: 1px solid #e5ece4; }
+    .dl-list > div:last-child { border-bottom: none; }
+    .dl-list dt { margin: 0; }
+    .dl-list dd { text-align: right; font-size: 15px; font-weight: 700; }
+    .accent { color: var(--green); }
+    .shortfall { color: var(--warn); }
+    .principal-value { margin: 10px 0 6px; font-weight: 760; color: var(--deep); font-size: clamp(27px, 3.2vw, 41px); letter-spacing: -.045em; overflow-wrap: anywhere; line-height: 1.2; }
+    .withdraw { padding: 20px 21px; }
+    .withdraw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 19px; margin-top: 14px; }
+    .withdraw-grid > div + div { border-left: 1px solid #e1e9e1; padding-left: 19px; }
+    .control-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px 10px; justify-content: space-between; }
+    .control-label label { margin-bottom: 0; }
+    .follow { display: flex; align-items: center; gap: 4px; font-weight: 500; color: var(--muted); cursor: pointer; }
+    .follow input { accent-color: var(--deep); margin: 0; }
+    .phase-control { margin: 7px 0 12px; }
+    .withdraw .dl-list { margin-top: 6px; }
+    .bar-item { margin: 10px 0 0; }
+    .bar-caption { display: flex; flex-wrap: wrap; gap: 2px 8px; justify-content: space-between; color: var(--muted); font-size: 12px; }
+    .bar-caption strong { color: var(--ink); overflow-wrap: anywhere; }
+    .track { background: #edf2ec; height: 6px; border-radius: 9px; margin-top: 5px; overflow: hidden; }
+    .fill { height: 100%; border-radius: inherit; background: #679b75; width: 0; }
+    .fill.simple { background: #aac16e; }
+    .cost { padding: 8px 10px; border-radius: 7px; background: #f0f5e9; margin-top: 10px; }
+    .cost dt { margin-bottom: 1px; }
+    .cost dd { font-weight: 750; font-size: 19px; color: var(--deep); }
+    .disclaimer { color: #3e5146; background: #e8efe5; border: 1px solid #d7e3d5; border-radius: 13px; padding: 14px 19px; }
+    .disclaimer h2 { font-size: 14px; color: var(--ink); }
+    .disclaimer p { font-size: 12px; line-height: 1.7; margin: 5px 0 0; }
+    @media (max-width: 1000px) {
+      .frame { width: calc(100% - 40px); }
+      .settings { padding-inline: 16px; }
+      .top-grid { grid-template-columns: minmax(255px, .95fr) minmax(0, 1.75fr); gap: 12px; }
+      .results { padding-inline: 15px; }
+      .main-results, .minor-results { gap: 8px; }
+      .main-results dd { font-size: clamp(17px, 2.6vw, 27px); }
+      .withdraw-grid { gap: 13px; }
+      .withdraw-grid > div + div { padding-left: 13px; }
+    }
+    @media (max-width: 750px) {
+      .top-grid, .detail-grid { grid-template-columns: 1fr; }
+      .intro { padding-top: 25px; align-items: start; flex-direction: column; gap: 6px; }
+      .intro-note { padding-bottom: 0; }
+      .bar .frame { flex-wrap: wrap; justify-content: flex-start; gap: 2px 16px; padding: 9px 0; min-height: 55px; }
+      nav { flex-wrap: wrap; }
+      nav a { font-size: 12px; padding: 3px 0; }
+      .main-results dd { font-size: clamp(17px, 3.7vw, 30px); }
+      .withdraw-grid { grid-template-columns: 1fr 1fr; }
+      .withdraw-grid > div:last-child { grid-column: 1 / -1; padding: 12px 0 0; border-left: none; border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 440px) {
+      .frame { width: calc(100% - 24px); }
+      .intro { padding-bottom: 17px; }
+      .comparison, .detail, .withdraw { padding-inline: 13px; }
+      .main-results { grid-template-columns: 1fr 1fr; }
+      .main-results .major { grid-column: 1 / -1; }
+      .main-results .major dd { font-size: 31px; }
+      .minor-results { grid-template-columns: 1fr 1fr; }
+      .minor-results > div:last-child { grid-column: 1 / -1; }
+      .withdraw-grid { grid-template-columns: 1fr; }
+      .withdraw-grid > div + div { padding: 12px 0 0; border-left: none; border-top: 1px solid var(--line); }
+      .chart-card { padding-inline: 11px; }
+      th, td { padding-inline: 9px; }
+    }
+    @media print {
+      body { background: white; }
+      .frame { width: 100%; }
+      .bar, .reset, .intro-note { display: none; }
+      .card, .results, .disclaimer { break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .table-wrap { overflow: visible; }
+      table { min-width: 0; white-space: normal; }
+      td, th { padding-inline: 5px; }
+    }
+  
+/* V2 extends the existing single-page layout and palette. */
+.bar .frame { flex-wrap: wrap; gap: 5px 18px; }
+.bar nav { margin-left: auto; }
+.language { margin: 0; }
+.language select, .axis-control select {
+  border: 1px solid var(--line); border-radius: 7px; background: #fbfcfa;
+  min-height: 34px; padding: 4px 7px; font-size: 13px;
+}
+.axis-control { margin: 0; }
+.term-choices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.term-choices .choice span { min-height: 34px; white-space: normal; text-align: center; }
+.custom-control { margin-top: 6px; }
+.settings .hint-box { margin-top: 11px; }
+.form-grid { gap: 12px 10px; }
+.result-lead { grid-template-columns: 1.15fr 1fr 1fr; align-items: start; }
+.result-lead .major dd { font-size: clamp(26px, 3.5vw, 48px); line-height: 1.06; }
+.result-lead dd { font-size: clamp(18px, 2.15vw, 31px); }
+.result-secondary { grid-template-columns: 1fr 1fr 1fr; gap: 10px 13px; }
+.result-secondary dt { line-height: 1.45; }
+.legacy-results { margin-top: 10px; color: #e4f2e8; font-size: 12px; }
+.legacy-results summary { width: fit-content; cursor: pointer; }
+.legacy-results .minor-results { margin-top: 6px; padding-top: 7px; }
+.chart-card { padding-bottom: 12px; }
+canvas { height: 205px; touch-action: pan-y; }
+.chart-legend { flex-wrap: wrap; gap: 6px 16px; white-space: normal; margin-top: 4px; }
+.chart-legend > span { display: inline-flex; align-items: center; gap: 5px; }
+.chart-legend .key-principal { background: #326b53; }
+.chart-legend .key-cash { background: #ac771d; }
+.chart-legend .key-total { background: #293e74; }
+.tooltip { max-width: 205px; white-space: pre-line; }
+.action-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.action-row button, dialog .reset { padding: 7px 11px; min-height: 34px; }
+.share-button { background: var(--deep); color: #fff; border-color: var(--deep); }
+.share-button:hover { background: #245e47; }
+#action-feedback { color: var(--muted); font-size: 12px; }
+.table-choice[aria-pressed="true"]::after { content: none; }
+.comparison table { min-width: 820px; }
+.scroll-hint { display: none; }
+.compare-chart { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 13px; }
+.horizontal-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin-top: 10px; }
+.bar-row { display: grid; grid-template-columns: minmax(60px, auto) 1fr minmax(92px, auto); gap: 9px; align-items: center; font-size: 12px; }
+.bar-row .track { margin: 0; height: 8px; }
+.bar-row strong { text-align: right; overflow-wrap: anywhere; }
+.bar-row.current .fill { background: var(--deep); }
+.bar-row.current { color: var(--deep); font-weight: 700; }
+.advanced { display: grid; gap: 10px; }
+.fold > summary { cursor: pointer; padding: 15px 20px; font-size: 16px; font-weight: 700; }
+.fold > summary:hover { color: var(--green); }
+.fold[open] > summary { border-bottom: 1px solid var(--line); }
+.fold-content { padding: 14px 20px 18px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 20px; }
+.pair, .sensitivity-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
+.sensitivity-inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 10px 0; }
+.phase-pair { margin-bottom: 9px; }
+.compact { margin-top: 0; }
+.compact > div { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.compact dt { line-height: 1.4; }
+.wealth-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 8px; }
+.wealth-grid > div { background: var(--wash); border-radius: 8px; padding: 9px 11px; }
+.wealth-grid dd { font-weight: 700; color: var(--deep); font-size: clamp(16px, 2.2vw, 23px); }
+.trust-note { margin-top: 9px; }
+.trust-note summary { cursor: pointer; font-size: 13px; }
+dialog { width: min(calc(100% - 26px), 480px); border: 1px solid var(--line); border-radius: var(--radius); padding: 0; color: var(--ink); }
+dialog::backdrop { background: #153a2ca0; }
+.dialog-body { padding: 20px; }
+.dialog-body p { font-size: 14px; line-height: 1.5; }
+#share-output { margin: 11px 0; }
+#copy-link { margin-top: 6px; }
+@media (max-width: 850px) {
+  .horizontal-bars { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 72px 1fr minmax(92px, auto); }
+  .bar .frame { justify-content: space-between; }
+  .bar nav { margin-left: 0; }
+  .scroll-hint { display: block; margin: -3px 0 6px; }
+}
+@media (max-width: 500px) {
+  .bar .frame { gap: 5px 8px; }
+  .bar nav { order: 3; width: 100%; gap: 15px; }
+  .intro-note { text-align: left; }
+  .result-lead, .result-secondary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .result-lead .major, .result-secondary > div:last-child { grid-column: 1 / -1; }
+  .result-secondary > div:nth-last-child(2) { grid-column: auto; }
+  .split, .wealth-grid { grid-template-columns: 1fr; gap: 8px; }
+  .fold > summary, .fold-content { padding-inline: 12px; }
+  .comparison .section-head { align-items: start; }
+}
+@media print {
+  .frame { width: 100%; }
+  .action-row, .axis-control, .language, .intro-note { display: none !important; }
+  .comparison table, table { min-width: 0; }
+  .comparison, .fold, .withdraw { break-inside: auto; }
+  .card, .results { box-shadow: none; }
+  .top-grid { display: block; }
+  .settings { margin-bottom: 6mm; }
+  .bar-row { break-inside: avoid; }
+  table { white-space: normal; }
+  th, td { font-size: 9px; padding: 4px; }
+  .section, .fold { margin-top: 4mm; }
+  .fold-content, .fold > summary { padding-block: 7px; }
+}
+
+  /* WealthFlow shares the existing forest-green and warm-neutral palette. */
+  .wealthflow-wordmark {
+    color: #143e31;
+    gap: 9px;
+    font-size: 19px;
+    font-weight: 750;
+    letter-spacing: -.048em;
+    white-space: nowrap;
+  }
+  .wealthflow-mark {
+    display: block;
+    flex: none;
+    width: 25px;
+    height: 25px;
+    background: center / contain no-repeat url("./wealthflow-favicon-v1.png");
+  }
+  .wealthflow-hero h1 {
+    color: #143e31;
+    font-size: clamp(38px, 5vw, 66px);
+    font-weight: 760;
+    letter-spacing: -.065em;
+    line-height: 1.03;
+  }
+  .wealthflow-hero .wealthflow-position {
+    margin: 5px 0 0;
+    color: #284a3b;
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 650;
+    line-height: 1.4;
+    letter-spacing: -.025em;
+  }
+  .wealthflow-hero .wealthflow-tagline {
+    margin: 6px 0 0;
+    color: #715626;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  @media (max-width: 440px) {
+    .wealthflow-wordmark { font-size: 18px; }
+    .wealthflow-mark { width: 22px; height: 22px; }
+    .wealthflow-hero .wealthflow-tagline { font-size: 13px; }
+  }
+  @media print {
+    .wealthflow-hero h1 { font-size: 32px; }
+    .wealthflow-hero .wealthflow-position { font-size: 16px; }
+  }
+
+/* V2.1 extends the original WealthFlow components. */
+.intro-note { color: var(--green); font-weight: 650; }
+.quick-links, .chart-controls, .comparison-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+.quick-links { margin-top: 13px; }
+.quick-links a {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--green);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+.quick-links a:hover { background: var(--light-green, #eff6ed); }
+.result-lead { grid-template-columns: 1.2fr 1fr; }
+.result-lead dd { font-size: clamp(20px, 2vw, 34px); }
+.result-lead .major dd { font-size: clamp(28px, 3.7vw, 54px); }
+.result-mid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.result-mid dd { font-size: clamp(17px, 1.8vw, 27px); }
+.result-secondary dt, .result-mid dt { line-height: 1.35; }
+.result-risk, .result-notice, .hero-real {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.result-risk { color: #e3ede4; border-top: 1px solid #ffffff36; padding-top: 9px; }
+.top-grid > .action-row { grid-column: 1 / -1; margin-top: -4px; }
+.result-notice { color: #f8dfa4; }
+.hero-real { color: #f8e0a5; font-weight: 650; }
+.full-value-list { display: grid; gap: 5px; margin: 7px 0 0; }
+.full-value-list dd { font-size: 12px; overflow-wrap: anywhere; }
+.chart-controls { justify-content: flex-end; }
+.chart-legend label { display: inline-flex; gap: 5px; align-items: center; margin: 0; cursor: pointer; min-height: 32px; }
+.chart-legend input, .switch-row input { accent-color: var(--deep); }
+.chart-legend .key-principal { background: repeating-linear-gradient(90deg, #326b53 0 5px, transparent 5px 7px); }
+.chart-legend .key-cash { background: repeating-linear-gradient(90deg, #a37329 0 2px, transparent 2px 4px); }
+.comparison-controls { align-items: end; margin: 10px 0; }
+#compare-end-controls { grid-template-columns: minmax(145px, 1fr) minmax(75px, .6fr); }
+.comparison table { min-width: 1160px; }
+.comparison table th:first-child { position: sticky; left: 0; }
+.comparison table tr:not([data-selected="true"]) th:first-child { background: #fbfcfa; }
+.comparison table tr[data-selected="true"] th:first-child { background: #e8f3e8; }
+.comparison table thead th:first-child { z-index: 1; }
+.switch-row { display: flex; align-items: center; gap: 7px; min-height: 36px; cursor: pointer; }
+.switch-row input { flex: none; width: 17px; height: 17px; }
+.narrow-control { width: min(100%, 340px); margin-top: 10px; }
+.nested-details { padding: 0 20px 14px; }
+.nested-details summary { cursor: pointer; color: var(--green); font-weight: 650; font-size: 13px; }
+.maturity-section { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 13px; }
+.maturity-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 9px; }
+.maturity-grid article { border-radius: 8px; padding: 10px 11px; background: var(--wash); }
+.maturity-grid h4 { color: var(--deep); margin: 0; font-size: 14px; }
+.maturity-grid dl { margin: 8px 0 0; }
+.maturity-grid dt { margin-top: 5px; line-height: 1.4; }
+.maturity-grid dd { font-weight: 700; color: var(--deep); font-size: clamp(14px, 2vw, 18px); }
+.annual-table { margin-top: 9px; max-height: 55vh; }
+.annual-table table { min-width: 840px; }
+.annual-table thead { position: sticky; top: 0; z-index: 1; }
+.print-report { display: none !important; }
+@media (max-width: 768px) {
+  .right-stack { display: contents; }
+  .top-grid .results { grid-row: 1; }
+  .top-grid > .action-row { grid-row: 2; margin-top: 0; }
+  .top-grid .settings { grid-row: 3; }
+  .top-grid .chart-card { grid-row: 4; }
+  .top-grid { grid-template-columns: minmax(0, 1fr); }
+  .term-choices .choice span, .choices.five .choice span { min-height: 42px; }
+  .action-row button { min-height: 42px; }
+}
+@media (max-width: 500px) {
+  .result-lead .major { grid-column: auto; }
+  .result-mid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .result-mid > div:last-child { grid-column: auto; }
+  .result-secondary > div:last-child { grid-column: 1 / -1; }
+  .result-mid dd { font-size: 17px; }
+  .result-lead dd { font-size: 23px; }
+  .result-lead .major dd { font-size: clamp(26px, 7vw, 34px); }
+  .maturity-grid { grid-template-columns: 1fr; }
+  .chart-controls { gap: 5px; }
+  .chart-card .section-head { flex-wrap: wrap; gap: 5px; }
+  #compare-end-controls { width: 100%; }
+}
+@page { size: A4; margin: 12mm 13mm; }
+@media print {
+  html, body { min-width: 0; background: white; color: #192e25; }
+  body > header, body > main, dialog { display: none !important; }
+  .print-report:not([hidden]) { display: block !important; }
+  .report-page { font-size: 11px; line-height: 1.35; color: #192e25; }
+  .report-page + .report-page { break-before: page; }
+  .report-page h1, .report-page h2 { color: #143e31; font-size: 23px; margin: 9px 0 11px; }
+  .report-page h3 { font-size: 14px; color: #143e31; margin: 10px 0 4px; }
+  .report-header {
+    border-bottom: 2px solid #b9a06a;
+    display: flex; justify-content: space-between; align-items: end; padding-bottom: 5px;
+  }
+  .report-header strong { font-size: 21px; color: #143e31; }
+  .report-header span { font-size: 10px; }
+  .report-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; margin: 0; }
+  .report-list > div { break-inside: avoid; padding: 3px 6px; background: #edf4ed; border-radius: 3px; }
+  .report-list dt { font-weight: 650; color: #385244; font-size: 10px; margin: 0; }
+  .report-list dd { font-size: 11px; font-weight: 650; overflow-wrap: anywhere; }
+  .report-core dd { font-size: 13px; color: #143e31; }
+  .report-chart { display: block; width: 100%; height: 179px; object-fit: contain; object-position: center; }
+  .report-legend { text-align: center; font-size: 9px; }
+  .report-legend span { display: inline-block; margin: 0 5px; }
+  .report-legend i { display: inline-block; width: 13px; border-top: 2px solid #293e74; margin-right: 3px; vertical-align: middle; }
+  .report-legend .legend-principal { border-top: 2px dashed #326b53; }
+  .report-legend .legend-cash { border-top: 2px dotted #a37329; }
+  .report-note { font-size: 11px; line-height: 1.4; margin: 5px 0; }
+  .report-table { border-collapse: collapse; width: 100%; min-width: 0; table-layout: fixed; }
+  .report-table td, .report-table th { font-size: 10px; text-align: right; padding: 3px 4px; overflow-wrap: anywhere; }
+  .report-table th { white-space: normal; }
+  .report-table tbody tr:nth-child(even) { background: #f3f6ef; }
+  .report-page { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+:root { --principal: #123d32; --growth: #5b9781; --payout: #d7bd78; --comparison: #a8b9af; }
+.adjust-inputs {
+  display: inline-flex; align-items: center; min-height: 35px; margin: 0 0 9px;
+  padding: 5px 10px; border: 1px solid #c1d7c7; border-radius: 7px; font-size: 12px; font-weight: 650;
+}
+.adjust-inputs:hover { background: #ffffff1a; }
+.results .adjust-inputs:focus-visible { outline-color: #fff; }
+#growth-chart { height: clamp(270px, 30vw, 340px); }
+#chart-tooltip { max-width: min(315px, 100%); transform: none; padding: 7px 9px; }
+.timeline-milestones {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+  border-top: 1px solid var(--line); margin: 5px 0 0; padding: 8px 0 0;
+}
+.timeline-milestones dt { font-size: 11px; margin: 0 0 3px; }
+.timeline-milestones dd { font-size: 13px; font-weight: 700; color: var(--deep); }
+.wealth-breakdown { min-width: 0; }
+.composition-total { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; margin: 7px 0; font-size: 12px; color: var(--muted); }
+.composition-total strong { font-size: 17px; color: var(--deep); overflow-wrap: anywhere; }
+.composition-track {
+  display: flex; min-height: 13px; border-radius: 6px; background: #eef1ea; overflow: hidden; margin-bottom: 9px;
+}
+.composition-track > span, .composition-retained > span { display: block; flex: none; }
+.composition-retained { display: flex; flex: none; }
+.part-initial, .bar-principal { background: var(--principal); }
+.part-growth { background: var(--growth); }
+.part-paid, .bar-payout { background: var(--payout); }
+.composition-legend { display: grid; grid-template-columns: 1.12fr 1fr; gap: 12px; }
+.retained-keys { border-left: 2px solid #a0bdae; padding-left: 8px; }
+.paid-key { padding-top: 17px; }
+.group-caption { font-size: 11px; font-weight: 700; color: var(--muted); margin: 0 0 3px; }
+.composition-key {
+  display: flex; gap: 5px 10px; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  margin-top: 4px; font-size: 12px;
+}
+.composition-key span { display: inline-flex; gap: 6px; align-items: center; }
+.composition-key strong { overflow-wrap: anywhere; }
+.composition-key i { display: inline-block; width: 9px; height: 9px; flex: none; border-radius: 2px; }
+.compare-chart { margin: 12px 0 15px; border-top: 1px solid var(--line); padding-top: 12px; }
+.comparison-bars { display: grid; gap: 4px; margin-top: 7px; }
+.comparison-bar {
+  display: grid; grid-template-columns: minmax(80px, .17fr) minmax(35px, 1fr) minmax(98px, .2fr);
+  gap: 10px; width: 100%; min-width: 0; align-items: center; min-height: 36px; padding: 4px 8px;
+  border: 1px solid transparent; background: transparent; color: var(--ink); border-radius: 7px;
+  text-align: left; font: inherit; font-size: 13px;
+}
+.comparison-bar:not(:disabled):hover { background: #eef4ec; }
+.comparison-bar[data-selected="true"] { background: #ebf3eb; border-color: #aec8b7; }
+.comparison-bar:disabled { cursor: default; color: var(--muted); }
+.comparison-bar-label { display: inline-flex; gap: 5px 9px; flex-wrap: wrap; align-items: baseline; }
+.comparison-bar-label small { color: var(--muted); font-size: 11px; }
+.comparison-bar-amount { text-align: right; overflow-wrap: anywhere; }
+.finance-bar-track { display: block; background: #edf1eb; border-radius: 5px; height: 9px; }
+.finance-bar-fill { display: block; height: 100%; border-radius: inherit; }
+.comparison-bar .bar-payout { background: var(--comparison); }
+.comparison-bar[data-selected="true"] .bar-payout { background: var(--payout); box-shadow: inset 0 0 0 1px #9b7b34; }
+.comparison-reason { display: block; max-width: 170px; margin-top: 4px; font-size: 10px; color: var(--muted); white-space: normal; }
+.comparison tbody tr[data-loadable="true"] { cursor: pointer; }
+.comparison tbody tr[data-loadable="true"]:hover { background: #f0f5ef; }
+.sensitivity-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 12px; }
+.sensitivity-visual:empty { display: none; }
+.sensitivity-bars { padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; }
+.sensitivity-bars h3 { font-size: 13px; margin: 0 0 7px; }
+.sensitivity-bar { display: grid; grid-template-columns: 52px 1fr minmax(83px, auto); align-items: center; gap: 8px; margin: 5px 0; font-size: 12px; }
+.sensitivity-bar strong { text-align: right; overflow-wrap: anywhere; }
+#inflation-plot { height: 164px; }
+.inflation-chart { margin: 0 0 12px; }
+.chart-legend .key-nominal { background: #9b7b34; }
+.chart-legend .key-real { background: repeating-linear-gradient(90deg, #50786f 0 5px, transparent 5px 8px); }
+@media (max-width: 768px) {
+  .comparison-bar { min-height: 41px; }
+}
+@media (max-width: 500px) {
+  #growth-chart { height: 290px; }
+  .timeline-milestones, .sensitivity-visual { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sensitivity-visual, .composition-legend { grid-template-columns: 1fr; }
+  .paid-key { padding-top: 0; }
+  .composition-legend { gap: 6px; }
+  .comparison-bar { grid-template-columns: minmax(72px, auto) minmax(32px, 1fr) minmax(88px, .2fr); gap: 6px; padding-inline: 6px; }
+  .comparison-bar-label { gap: 1px 5px; }
+  .comparison-bar-amount { font-size: 12px; }
+}
+@media print {
+  :root { background: #fff; }
+  .report-page { break-inside: avoid; }
+  .report-page .report-chart { height: 237px; }
+  .report-page .composition-track { min-height: 9px; margin-bottom: 5px; }
+  .report-page .composition-total { font-size: 10px; margin: 4px 0; }
+  .report-page .composition-total strong { font-size: 12px; }
+  .report-page .composition-legend { grid-template-columns: 1.12fr 1fr; gap: 10px; }
+  .report-page .composition-key, .report-page .group-caption { font-size: 9px; }
+  .report-page .paid-key { padding-top: 9px; }
+  .report-page .comparison-bars { gap: 0; margin: 3px 0 5px; }
+  .report-page .comparison-bar {
+    grid-template-columns: 86px 1fr 96px; min-height: 15px; gap: 8px; padding: 1px 4px;
+    font-size: 9px; border-radius: 3px;
+  }
+  .report-page .comparison-bar-label small { font-size: 8px; }
+  .report-page .finance-bar-track { height: 5px; }
+}
+
+@media screen {
+  #top {
+    --section-gap: clamp(12px, 1.65vw, 22px);
+    --panel-space: clamp(15px, 1.8vw, 24px);
+  }
+  #top > .intro { padding-block: clamp(24px, 2.7vw, 38px) clamp(16px, 1.8vw, 25px); }
+  #top > .section { margin-top: var(--section-gap); }
+
+  .top-grid {
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.26fr);
+    gap: var(--section-gap);
+    align-items: stretch;
+  }
+  .top-grid > :is(.settings, .results) {
+    min-width: 0;
+    grid-row: auto;
+    display: flex;
+    flex-direction: column;
+    padding: var(--panel-space);
+  }
+  .top-grid .settings { container-type: inline-size; }
+  .top-grid .results { container-type: inline-size; }
+  .settings .form-grid { align-items: end; }
+  .settings .quick-links { margin-block: auto 0; padding-top: 12px; }
+  .results .section-head { flex-wrap: wrap; gap: 8px 12px; margin-bottom: clamp(12px, 2.05cqw, 17px); }
+  .results .section-head h2 { font-size: clamp(17px, 3.2cqw, 23px); }
+  .results .scenario-tag {
+    font-size: clamp(11px, 2cqw, 14px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .results :is(.result-lead, .result-mid, .result-secondary) dt {
+    font-size: clamp(12px, 2.14cqw, 16px);
+    line-height: 1.35;
+  }
+  .results :is(.result-lead, .result-mid, .result-secondary) dd {
+    font-size: calc(var(--metric-size) * var(--amount-fit, 1));
+  }
+  .results .result-lead { align-items: stretch; }
+  .results .result-lead > div {
+    display: grid;
+    align-content: space-between;
+    padding-block: clamp(4px, .9cqw, 8px) clamp(7px, 1.55cqw, 13px);
+  }
+  .results .result-lead dd { --metric-size: clamp(24px, 6.55cqw, 47px); font-weight: 720; line-height: 1.08; }
+  .results .result-lead .major dd { --metric-size: clamp(34px, 10.3cqw, 75px); font-weight: 750; }
+  .results .result-mid dd { --metric-size: clamp(20px, 4.3cqw, 31px); }
+  .results .result-secondary dd { --metric-size: clamp(18px, 3.55cqw, 26px); }
+  .results :is(.result-mid, .result-secondary) {
+    margin-top: clamp(12px, 2.4cqw, 19px);
+    padding-top: clamp(12px, 2.4cqw, 19px);
+  }
+  .results .result-secondary { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: clamp(12px, 2.3cqw, 18px); }
+  .results .result-secondary > div { grid-column: span 2; }
+  .results .result-secondary > div:nth-child(n + 4) { grid-column: span 3; }
+  .results :is(.legacy-results, .hero-real, .result-notice) { font-size: clamp(12px, 1.9cqw, 14px); }
+  .result-footer { margin-top: auto; padding-top: clamp(11px, 2.05cqw, 16px); }
+  .result-footer .result-risk { margin-top: 0; font-size: clamp(12px, 1.95cqw, 14px); }
+  #scenario-actions {
+    margin-top: 11px;
+    gap: 6px 8px;
+  }
+  #scenario-actions .reset {
+    min-height: 38px;
+    background: #ffffff0d;
+    color: #f3f8f4;
+    border-color: #ffffff50;
+  }
+  #scenario-actions .reset:hover { background: #ffffff24; }
+  #scenario-actions .share-button {
+    color: #18382e;
+    background: #dbc58b;
+    border-color: #dbc58b;
+  }
+  #scenario-actions .share-button:hover { background: #e5d198; }
+  #scenario-actions .reset:focus-visible { outline-color: #fff; }
+  #action-feedback:not([hidden]) { flex-basis: 100%; color: #e3ede4; }
+
+  .chart-section {
+    display: grid;
+    gap: var(--section-gap);
+    margin-top: var(--section-gap);
+  }
+  .chart-section > .chart-card, #top > .comparison, #top > .disclaimer {
+    min-width: 0;
+    padding: var(--panel-space);
+  }
+  .chart-section .chart-card h2 { font-size: clamp(16px, 1.5vw, 20px); }
+  .chart-section .plot { margin-top: 11px; }
+  .chart-section #growth-chart { height: clamp(290px, 26vw, 350px); }
+  .chart-section .composition-legend {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .chart-section .retained-keys {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 14px;
+  }
+  .chart-section .retained-keys .group-caption { grid-column: 1 / -1; }
+  .chart-section .paid-key { border-left: 2px solid var(--payout); padding-left: 8px; }
+
+  .comparison-toolbar {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+  .comparison-toolbar > div:first-child { flex: 1 1 255px; }
+  .comparison-toolbar p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+  .comparison-toolbar .comparison-controls { margin: 0; }
+  .compare-chart { margin-block: 15px var(--section-gap); }
+  .compare-chart .section-head { align-items: baseline; }
+  .compare-chart .comparison-bar {
+    grid-template-columns: minmax(90px, .18fr) minmax(0, 1fr) minmax(105px, .18fr);
+  }
+  #advanced .fold > summary { padding-inline: var(--panel-space); }
+  #advanced .fold-content { padding-inline: var(--panel-space); }
+  #advanced .split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  @container (min-width: 430px) {
+    .settings .term-choices { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  }
+  @media (max-width: 880px) {
+    .top-grid { grid-template-columns: minmax(0, 1fr); }
+    #scenario-actions .reset { min-height: 42px; }
+  }
+  @media (max-width: 550px) {
+    #top > .intro { padding-block: 18px 15px; }
+    .results .result-mid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .results .result-mid > div:first-child { grid-column: 1 / -1; }
+    .results .result-secondary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .results .result-secondary > div:nth-child(n) { grid-column: span 1; }
+    .results .result-secondary > div:last-child { grid-column: 1 / -1; }
+    .chart-section #growth-chart { height: 290px; }
+    .chart-section .composition-legend, .chart-section .retained-keys, #advanced .split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .chart-section .paid-key { padding-top: 0; }
+    .chart-section .composition-legend { gap: 7px; }
+    .comparison-toolbar .comparison-controls { width: 100%; }
+    .compare-chart .comparison-bar {
+      grid-template-columns: minmax(67px, auto) minmax(0, 1fr) minmax(86px, auto);
+    }
+  }
+}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="frame">
+    <a class="bar-title wealthflow-wordmark" href="#top"><span class="wealthflow-mark" aria-hidden="true"></span><span>WealthFlow</span></a>
+    <nav aria-label="Navigation">
+      <a href="#comparison" data-l="期限比較|期限比较|Compare terms"></a>
+      <a href="#advanced" data-l="進階試算|进阶试算|Advanced"></a>
+      <a href="#disclaimer" data-l="免責聲明|免责声明|Disclaimer"></a>
+    </nav>
+    <label class="language"><span class="sr-only" data-l="語言|语言|Language"></span><select id="language">
+      <option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option><option value="en">English</option>
+    </select></label>
+  </div>
+</header>
+<main class="frame" id="top">
+  <div class="intro">
+    <div class="wealthflow-hero">
+  <h1>WealthFlow</h1>
+  <p class="wealthflow-position" data-l="財富現金流規劃|财富现金流规划|Cash Flow Planning">財富現金流規劃</p>
+  <p class="wealthflow-tagline" id="brand-tagline" data-l="讓時間累積財富，讓財富創造現金流。|让时间积累财富，让财富创造现金流。|Compound Growth. Sustainable Cash Flow.">讓時間累積財富，讓財富創造現金流。</p>
+</div>
+  </div>
+  <div class="top-grid">
+    <form class="settings card" id="parameters" autocomplete="off" aria-labelledby="parameters-heading">
+      <div class="settings-head">
+        <h2 id="parameters-heading" data-l="試算條件|试算条件|Inputs"></h2>
+        <button class="reset" id="reset-example" type="button" data-l="恢復範例|恢复示例|Reset example"></button>
+      </div>
+      <div class="form-grid">
+        <div><label for="principal" data-l="初始投入本金|初始投入本金|Initial principal"></label><div class="control"><input id="principal" value="1,000,000" inputmode="decimal" data-num></div></div>
+        <div><label for="currency" data-l="幣別|币种|Currency"></label><div class="control"><select id="currency"></select></div></div>
+        <div class="full">
+          <label for="rate" id="rate-label" data-l="假設年化淨收益率|假设年化净收益率|Assumed net annual return"></label>
+          <div id="rate-control" class="control"><input id="rate" value="8" inputmode="decimal" aria-describedby="rate-help" data-num><span class="suffix">%</span></div>
+          <p id="rate-help" class="help" data-l="同一淨收益率用於累積期與領取期。若輸入已扣費率，模型不再扣費。|同一净收益率用于累积期与领取期。若输入已扣费率，模型不再扣费。|The same net rate applies in both phases. The model makes no further fee deduction."></p>
+        </div>
+        <fieldset class="full">
+          <legend data-l="累積期（年）|累积期（年）|Accumulation (years)"></legend>
+          <div class="choices term-choices" id="term-choices"></div>
+          <label id="custom-label" for="custom-years" class="sr-only" data-l="自訂累積年期|自定义累积年期|Custom accumulation years"></label>
+          <div class="control custom-control" id="custom-control" hidden><input id="custom-years" value="12" inputmode="numeric" aria-describedby="custom-help" data-num><span class="suffix" data-l="年|年|years"></span></div>
+          <p id="custom-help" class="help" data-l="0 年立即進入領取期，首次給付仍在第一年底。自訂 0–100 年。|0 年立即进入领取期，首次给付仍在第一年底。自定义 0–100 年。|At 0 years, payout begins immediately and the first cash flow is at the end of year 1. Custom range: 0–100 years."></p>
+        </fieldset>
+        <div><label for="payout-years" data-l="現金流領取年期|现金流领取年期|Payout years"></label><div class="control"><input id="payout-years" value="20" inputmode="numeric" data-num><span class="suffix" data-l="年|年|years"></span></div></div>
+        <div><label for="age" data-l="投入年齡（選填）|投入年龄（选填）|Starting age (optional)"></label><div class="control"><input id="age" value="50" inputmode="numeric" data-num><span class="suffix" data-l="歲|岁|yr"></span></div></div>
+      </div>
+      <p class="help" data-l="領取年期 1–100 年。切換幣別只改金額單位。|领取年期 1–100 年。切换币种只改金额单位。|Payout: 1–100 years. Currency changes the unit only."></p>
+      <p id="main-error" class="small-error" role="status" hidden></p>
+      <div class="hint-box" data-l="約當每月領取金額為年度領取金額除以 12，非實際按月給付。模型以年末給付推算，領取期本金保持不變。|约当每月领取金额为年度领取金额除以 12，并非实际按月给付。模型以年末给付推算，领取期本金保持不变。|The monthly equivalent is the annual payout divided by 12. Actual model payments occur at year-end, and principal stays constant in the payout phase."></div>
+      <div class="quick-links">
+        <a href="#assumptions" data-expand="assumptions" data-l="進階假設|进阶假设|Advanced assumptions"></a>
+        <a href="#target" data-expand="target" data-l="目標反推|目标反推|Solve for a target"></a>
+      </div>
+    </form>
+      <section class="results" id="current-results" aria-labelledby="result-heading">
+        <div class="section-head"><h2 id="result-heading" data-l="當前情境|当前情景|Current scenario"></h2><span class="scenario-tag" id="scenario-tag"></span></div>
+        <a id="adjust-inputs" class="adjust-inputs" href="#parameters" hidden data-l="調整試算條件|调整试算条件|Adjust scenario inputs"></a>
+        <dl class="main-results result-lead">
+          <div class="major"><dt id="yearly-label" data-l="領取期每年預估領取金額|领取期每年预估领取金额|Estimated annual payout"></dt><dd id="yearly">—</dd></div>
+          <div><dt id="monthly-label" data-l="約當每月領取金額|约当每月领取金额|Monthly payout equivalent"></dt><dd id="monthly">—</dd></div>
+        </dl>
+        <dl class="minor-results result-mid">
+          <div><dt data-l="累積後本金|累积后本金|Accumulated principal"></dt><dd id="balance">—</dd></div>
+          <div><dt id="entry-label" data-l="進入領取期年齡|进入领取期年龄|Age at payout entry"></dt><dd id="start-age">—</dd></div>
+          <div><dt id="first-label" data-l="首次年度給付年齡|首次年度给付年龄|Age at first annual payment"></dt><dd id="first-age">—</dd></div>
+        </dl>
+        <dl class="minor-results result-secondary">
+          <div><dt data-l="本金成長倍數|本金增长倍数|Principal multiple"></dt><dd id="multiple">—</dd></div>
+          <div><dt id="ratio-label" data-l="年度領取金額占初始本金比例|年度领取金额占初始本金比例|Annual payout as % of initial principal"></dt><dd id="annual-ratio">—</dd></div>
+          <div><dt id="cumulative-label"></dt><dd id="cash-total">—</dd></div>
+          <div><dt data-l="期末預估保留本金|期末预估保留本金|Estimated ending principal"></dt><dd id="end-principal">—</dd></div>
+          <div><dt id="combined-label" data-l="期末本金＋累計領取金額（未折現）|期末本金＋累计领取金额（未折现）|Ending principal + cumulative payouts (undiscounted)"></dt><dd id="wealth-total">—</dd></div>
+        </dl>
+        <p id="hero-real" class="hero-real" hidden></p>
+        <p id="extreme-note" class="result-notice" role="status" hidden></p>
+        <details id="full-values" class="legacy-results" hidden><summary data-l="查看完整金額|查看完整金额|View full amounts"></summary><dl id="full-value-list" class="full-value-list"></dl></details>
+        <details class="legacy-results">
+          <summary data-l="10 年／20 年現金流參考|10 年／20 年现金流参考|10- and 20-year cash flow reference"></summary>
+          <dl class="minor-results">
+            <div><dt data-l="領取 10 年現金流|领取 10 年现金流|Cash over 10 payout years"></dt><dd id="ten-total">—</dd></div>
+            <div><dt data-l="領取 20 年現金流|领取 20 年现金流|Cash over 20 payout years"></dt><dd id="twenty-total">—</dd></div>
+          </dl>
+        </details>
+        <div class="result-footer">
+          <p id="short-disclaimer" class="result-risk" data-l="以上結果僅為依據假設收益率計算的數學模擬，不代表實際投資表現、收益或本金保證。實際投資涉及本金損失風險。|以上结果仅为依据假设收益率计算的数学模拟，不代表实际投资表现、收益或本金保证。实际投资涉及本金损失风险。|These figures are mathematical simulations based on assumed rates. They do not represent actual investment performance or guarantee returns or principal. Investing involves the risk of loss of principal."></p>
+          <div class="action-row" id="scenario-actions">
+            <button class="reset" type="button" id="copy-summary" data-l="複製試算摘要|复制试算摘要|Copy summary"></button>
+            <button class="reset" type="button" id="print-pdf" data-l="列印／另存為 PDF|打印／另存为 PDF|Print / Save as PDF"></button>
+            <button class="reset share-button" type="button" id="open-share" data-l="分享此情境|分享此情景|Share scenario"></button>
+            <span id="action-feedback" role="status"></span>
+          </div>
+        </div>
+      </section>
+  </div>
+  <div class="chart-section">
+      <section class="card chart-card" id="timeline-card" aria-labelledby="chart-heading">
+        <div class="section-head">
+          <h2 id="chart-heading" data-l="財富累積與現金流時間軸|财富积累与现金流时间轴|Wealth and cash flow timeline"></h2>
+          <div class="chart-controls">
+            <label class="axis-control" for="chart-axis"><span class="sr-only" data-l="圖表橫軸|图表横轴|Chart horizontal axis"></span>
+              <select id="chart-axis"><option value="year" data-l="年度|年度|Year"></option><option value="age" selected data-l="年齡|年龄|Age"></option></select>
+            </label>
+            <label class="axis-control" id="chart-basis-control" for="chart-basis" hidden><span class="sr-only" data-l="金額基準|金额基准|Value basis"></span>
+              <select id="chart-basis"><option value="nominal" data-l="名目金額|名义金额|Nominal value"></option><option value="real" data-l="今日購買力|今日购买力|Today’s purchasing power"></option></select>
+            </label>
+          </div>
+        </div>
+        <div class="plot">
+          <canvas id="growth-chart" tabindex="0" role="img" aria-describedby="chart-description"></canvas>
+          <div id="chart-tooltip" class="tooltip" hidden aria-hidden="true"></div>
+          <p id="chart-description" class="sr-only"></p><p id="chart-announcement" class="sr-only" aria-live="polite"></p>
+        </div>
+        <dl class="timeline-milestones" id="chart-milestones"></dl>
+        <p class="table-note" data-l="上下圖共用時間軸，各用獨立金額刻度。年度柱形顯示該年底給付。|上下图共用时间轴，各用独立金额刻度。年度柱形显示该年底给付。|The two panels share a timeline and use separate amount scales. Bars show payments at year-end."></p>
+      </section>
+      <section class="card chart-card wealth-composition" id="composition-card" aria-labelledby="composition-heading">
+        <div class="section-head">
+          <h2 id="composition-heading" data-l="全週期財富成果|全周期财富成果|Lifetime wealth composition"></h2>
+          <span class="unit" data-l="名目金額|名义金额|Nominal amounts"></span>
+        </div>
+        <div id="wealth-composition"></div>
+        <p class="table-note" id="composition-note" data-l="以上為期末保留本金與歷年已領取現金流的名目加總，並非期末帳戶資產或淨資產，未計入貨幣時間價值及現金流再投資。|以上为期末保留本金与历年已领取现金流的名义加总，并非期末账户资产或净资产，未计入货币时间价值及现金流再投资。|This is the nominal sum of ending principal and payouts already received. It is not an ending account balance or net worth and does not account for the time value of money or reinvestment."></p>
+      </section>
+  </div>
+  <section class="card comparison section" id="comparison" aria-labelledby="comparison-heading">
+    <div class="comparison-toolbar">
+      <div><h2 id="comparison-heading" data-l="累積期限比較|累积期限比较|Compare accumulation terms"></h2><p data-l="各情境共用初始本金及假設收益率。選取柱形或表格情境可載入試算。|各情景共用初始本金及假设收益率。选择柱形或表格情景可载入试算。|Scenarios share the starting principal and assumed rates. Select a bar or table scenario to load it."></p></div>
+      <div class="comparison-controls">
+      <div><label for="compare-mode" data-l="比較方式|比较方式|Comparison mode"></label><div class="control"><select id="compare-mode"><option value="payout" data-l="相同領取年期|相同领取年期|Same payout duration"></option><option value="end" data-l="相同規劃結束時間|相同规划结束时间|Same planning end"></option></select></div></div>
+      <div id="compare-end-controls" class="pair" hidden>
+        <div><label for="compare-unit" data-l="結束時間基準|结束时间基准|Planning end basis"></label><div class="control"><select id="compare-unit"><option value="years" data-l="投入後總年期|投入后总年期|Total years from investment"></option><option value="age" data-l="指定結束年齡|指定结束年龄|Target ending age"></option></select></div></div>
+        <div id="compare-years-control"><label for="compare-years" data-l="總規劃年期|总规划年期|Total planning years"></label><div class="control"><input id="compare-years" value="30" inputmode="numeric" data-num></div></div>
+        <div id="compare-age-control" hidden><label for="compare-age" data-l="規劃結束年齡|规划结束年龄|Ending age"></label><div class="control"><input id="compare-age" value="80" inputmode="numeric" data-num></div></div>
+      </div>
+      </div>
+    </div>
+    <p id="compare-error" class="small-error" role="status" hidden></p>
+    <div class="compare-chart">
+      <div class="section-head">
+        <h3 id="comparison-bars-title" data-l="各期限的年度領取金額|各期限的年度领取金额|Annual payout by accumulation term"></h3>
+        <span class="unit" data-currency>USD</span>
+      </div>
+      <div id="comparison-bars"></div>
+      <p id="comparison-bars-note" class="table-note" hidden></p>
+    </div>
+    <p class="table-note scroll-hint" data-l="橫向滑動可查看其餘欄位。|横向滑动可查看其余列。|Swipe sideways to see more columns."></p>
+    <div class="table-wrap" tabindex="0" role="region" data-label="累積期限比較表，可橫向捲動|累积期限比较表，可横向滚动|Accumulation comparison, horizontally scrollable">
+      <table><thead><tr>
+        <th scope="col" data-l="累積期|累积期|Accumulation"></th><th scope="col" id="compare-entry-head" data-l="進入領取期年齡|进入领取期年龄|Payout entry age"></th><th scope="col" data-l="累積後本金|累积后本金|Accumulated principal"></th><th scope="col" data-l="年度領取金額|年度领取金额|Annual payout"></th><th scope="col" data-l="年度領取金額占初始本金比例|年度领取金额占初始本金比例|Annual payout as % of initial principal"></th><th scope="col" data-l="約當每月領取金額|约当每月领取金额|Monthly payout equivalent"></th><th scope="col" id="comparison-total-label"></th><th scope="col" data-l="領取年期|领取年期|Payout years"></th><th scope="col" data-l="期末保留本金|期末保留本金|Ending principal"></th><th scope="col" data-l="兩者名目合計|两者名义合计|Nominal total"></th><th scope="col" id="comparison-real-head" hidden data-l="今日購買力合計|今日购买力合计|Total in today’s money"></th>
+      </tr></thead><tbody id="comparison-body"></tbody></table>
+    </div>
+    <p class="table-note" data-l="年度領取金額占初始本金比例，指年度領取金額除以原始投入。假設年化淨收益率則以各階段的本金為計算基礎。|年度领取金额占初始本金比例，指年度领取金额除以原始投入。假设年化净收益率则以各阶段的本金为计算基础。|The payout-to-initial-principal ratio divides the annual payout by the original deposit. The assumed net annual return applies to the principal in each phase."></p>
+    <p class="table-note" id="zero-ratio-note" hidden data-l="初始本金為 0 時，年度領取金額占初始本金的比例無法計算。|初始本金为 0 时，年度领取金额占初始本金的比例无法计算。|The annual payout-to-initial-principal ratio is undefined when initial principal is zero."></p>
+    <p class="table-note" data-l="延後領取可能提高未來年度領取金額，但亦代表放棄較早取得現金流的機會，並不代表累積時間越長越適合。|延后领取可能提高未来年度领取金额，但也意味着放弃较早获得现金流的机会，积累时间更长并不一定更合适。|Delaying payouts may increase the annual amount while giving up earlier cash flow. A longer accumulation period is not necessarily more suitable."></p>
+  </section>
+  <section class="section advanced" id="advanced" aria-labelledby="advanced-heading">
+    <h2 id="advanced-heading" data-l="進階試算|进阶试算|Advanced calculations"></h2>
+    <details id="assumptions" class="card fold">
+      <summary data-l="分階段收益率與通膨|分阶段收益率与通胀|Phase-specific returns and inflation"></summary>
+      <div class="fold-content split">
+        <div>
+          <label class="switch-row"><input id="split-rate" type="checkbox"><span data-l="累積期與領取期採用不同收益率|累积期与领取期采用不同收益率|Use separate accumulation and payout returns"></span></label>
+          <div id="split-controls" class="pair" hidden>
+            <div><label for="growth-rate" data-l="累積期假設年化淨收益率|累积期假设年化净收益率|Accumulation net annual return"></label><div class="control"><input id="growth-rate" value="8" inputmode="decimal" data-num><span class="suffix">%</span></div></div>
+            <div><label for="payout-rate" data-l="領取期假設年化淨收益率|领取期假设年化净收益率|Payout net annual return"></label><div class="control"><input id="payout-rate" value="8" inputmode="decimal" data-num><span class="suffix">%</span></div></div>
+          </div>
+        </div>
+        <div>
+          <label class="switch-row"><input id="inflation-on" type="checkbox"><span data-l="通膨調整|通胀调整|Adjust for inflation"></span></label>
+          <div id="inflation-controls" hidden>
+            <label for="inflation" data-l="假設年通膨率|假设年通胀率|Assumed annual inflation"></label><div class="control"><input id="inflation" value="2" inputmode="decimal" data-num><span class="suffix">%</span></div>
+            <p class="help" data-l="以各給付年度換算今日購買力，名目現金流不隨通膨增加。|按各给付年度换算今天的购买力，名义现金流不随通胀增加。|Each payment is converted to today’s purchasing power in its own year. Nominal payments stay fixed."></p>
+          </div>
+        </div>
+      </div>
+    </details>
+    <details id="target" class="card fold">
+      <summary data-l="目標現金流反推|目标现金流反推|Work back from a cash flow target"></summary>
+      <div class="fold-content split">
+        <div>
+          <div class="pair">
+            <div><label for="target-amount" data-l="目標金額|目标金额|Target amount"></label><div class="control"><input id="target-amount" value="200,000" inputmode="decimal" data-num></div></div>
+            <div><label for="target-unit" data-l="目標週期|目标周期|Target frequency"></label><div class="control"><select id="target-unit"><option value="annual" data-l="每年|每年|Per year"></option><option value="monthly" data-l="每月（約當）|每月（约当）|Per month (equiv.)"></option></select></div></div>
+          </div>
+          <p class="help" data-l="分別固定其餘變數，計算達標所需的本金、年期及收益率。年期以整年進位。|分别固定其余变量，计算达标所需的本金、年期及收益率。年期以整年进位。|Solve for one variable at a time with all other inputs fixed. Required years are rounded up."></p>
+          <p id="target-error" class="small-error" role="status" hidden></p>
+          <p id="target-status" class="hint-box" role="status" hidden></p>
+          <p class="help" data-l="所需收益率為達成目標的數學條件，不代表市場上存在可實現該回報的金融產品。|所需收益率为达成目标的数学条件，不代表市场上存在可实现该回报的金融产品。|The required return is a mathematical condition. It does not imply that a product can deliver it."></p>
+          <p class="help" data-l="兩位小數的收益率參考值向上取整。|两位小数的收益率参考值向上取整。|Two-decimal reference rates are rounded upward."></p>
+        </div>
+        <dl class="dl-list compact">
+          <div><dt data-l="換算年度目標|换算年度目标|Annual target equivalent"></dt><dd id="annual-target">—</dd></div>
+          <div><dt data-l="領取時所需本金|领取时所需本金|Principal needed at payout"></dt><dd id="target-balance">—</dd></div>
+          <div><dt data-l="現在需投入本金|现在需投入本金|Initial principal needed"></dt><dd id="target-principal">—</dd></div>
+          <div><dt id="gap-label" data-l="與目前投入的差額|与当前投入的差额|Difference from current principal"></dt><dd id="target-gap">—</dd></div>
+          <div><dt data-l="最短累積年期|最短累积年期|Minimum accumulation years"></dt><dd id="target-years">—</dd></div>
+          <div id="target-common-row"><dt data-l="達成目標所需假設收益率|达成目标所需假设收益率|Assumed return needed to meet target"></dt><dd id="target-rate">—</dd></div>
+          <div id="target-growth-row" hidden><dt data-l="所需累積期收益率（固定領取期）|所需累积期收益率（固定领取期）|Accumulation return needed (fixed payout rate)"></dt><dd id="target-growth-rate">—</dd></div>
+          <div id="target-payout-row" hidden><dt data-l="所需領取期收益率（固定累積期）|所需领取期收益率（固定累积期）|Payout return needed (fixed accumulation rate)"></dt><dd id="target-payout-rate">—</dd></div>
+        </dl>
+      </div>
+      <details id="target-precision" class="nested-details" hidden><summary data-l="查看較高精度的所需收益率|查看更高精度的所需收益率|Show required rates at higher precision"></summary><p id="precise-rates" class="help"></p></details>
+    </details>
+    <details id="sensitivity" class="card fold">
+      <summary data-l="收益率敏感度比較|收益率敏感度比较|Return sensitivity"></summary>
+      <div class="fold-content">
+        <p class="description" data-l="輸入最多三組淨收益率。留空可移除該組，其餘試算條件相同。|输入最多三组净收益率。留空可移除该组，其余试算条件相同。|Enter up to three net returns. Leave a field blank to omit it. All other assumptions stay fixed."></p>
+        <div id="sensitivity-mode-control" class="narrow-control" hidden><label for="sensitivity-mode" data-l="調整的收益率|调整的收益率|Rate to vary"></label><div class="control"><select id="sensitivity-mode"><option value="growth" data-l="只調整累積期|只调整累积期|Accumulation only"></option><option value="payout" data-l="只調整領取期|只调整领取期|Payout only"></option><option value="both" data-l="兩期皆套用相同情境收益率|两期均采用相同情景收益率|Apply the scenario rate to both phases"></option></select></div></div>
+        <p class="help" id="sensitivity-context"></p>
+        <div class="sensitivity-inputs" id="sensitivity-inputs">
+          <div><label for="s1" data-l="收益率 1|收益率 1|Return 1"></label><div class="control"><input id="s1" value="6" inputmode="decimal" data-num><span class="suffix">%</span></div></div>
+          <div><label for="s2" data-l="收益率 2|收益率 2|Return 2"></label><div class="control"><input id="s2" value="8" inputmode="decimal" data-num><span class="suffix">%</span></div></div>
+          <div><label for="s3" data-l="收益率 3|收益率 3|Return 3"></label><div class="control"><input id="s3" value="10" inputmode="decimal" data-num><span class="suffix">%</span></div></div>
+        </div>
+        <p id="sensitivity-error" class="small-error" role="status" hidden></p>
+        <div id="sensitivity-visual" class="sensitivity-visual"></div>
+        <div class="table-wrap" tabindex="0" role="region" data-label="收益率敏感度比較表|收益率敏感度比较表|Return sensitivity table">
+          <table><thead><tr><th scope="col" data-l="情境收益率|情景收益率|Scenario return"></th><th scope="col" data-l="累積後本金|累积后本金|Principal"></th><th scope="col" data-l="年度現金流|年度现金流|Annual cash"></th><th scope="col" data-l="約當每月現金流|约当每月现金流|Monthly cash flow equiv."></th><th scope="col" data-l="累計領取現金流|累计领取现金流|Total cash received"></th><th scope="col" data-l="期末合計（未折現）|期末合计（未折现）|Combined at end (undisc.)"></th><th scope="col" id="sensitivity-real-head" hidden data-l="今日購買力合計|今日购买力合计|Total in today’s money"></th></tr></thead><tbody id="sensitivity-body"></tbody></table>
+        </div>
+      </div>
+    </details>
+    <details id="withdraw" class="card fold">
+      <summary data-l="五年期提前領取現金流|五年期提前领取现金流|Early cash withdrawal within a five-year term"></summary>
+      <div class="fold-content">
+        <p class="description" data-l="第 1–4 年底先領取時，該五年期改以期初本金計算單利。第 5 年底為到期，若前四年未提前領取，按全期複利計算。|第 1–4 年底先领取时，该五年期改以期初本金计算单利。第 5 年底为到期，若前四年未提前领取，按全期复利计算。|An early withdrawal at year 1–4 switches the five-year term to simple interest on opening principal. Year 5 is maturity. The term compounds if no earlier withdrawal was made."></p>
+        <div class="withdraw-grid">
+          <div>
+            <div class="pair phase-pair">
+              <div><label for="phase-mode" data-l="期初本金來源|期初本金来源|Opening principal source"></label><div class="control"><select id="phase-mode"><option value="auto" data-l="按週期自動計算|按周期自动计算|Calculate from term"></option><option value="manual" data-l="手動輸入|手动输入|Enter manually"></option></select></div></div>
+              <div><label for="phase-period" data-l="五年週期|五年周期|Five-year term"></label><div class="control"><select id="phase-period"></select></div></div>
+            </div>
+            <label for="phase-principal" data-l="該期期初本金|该期期初本金|Opening principal"></label><div class="control"><input id="phase-principal" value="1,000,000" inputmode="decimal" data-num readonly><span class="suffix" data-currency>USD</span></div>
+            <fieldset class="phase-control"><legend data-l="領取時點（第幾年底）|领取时点（第几年底）|Withdrawal at end of year"></legend><div id="withdraw-choices" class="choices five"></div></fieldset>
+            <div id="prior-withdraw-control" hidden><label for="prior-withdraw" data-l="前四年是否曾提前領取|前四年是否曾提前领取|Earlier withdrawal this term"></label><div class="control"><select id="prior-withdraw">
+              <option value="0" data-l="未提前領取|未提前领取|None"></option><option value="1" data-l="第 1 年底|第 1 年底|End of year 1"></option><option value="2" data-l="第 2 年底|第 2 年底|End of year 2"></option><option value="3" data-l="第 3 年底|第 3 年底|End of year 3"></option><option value="4" data-l="第 4 年底|第 4 年底|End of year 4"></option>
+            </select></div></div>
+            <p class="help" id="phase-help"></p><p id="withdraw-error" class="small-error" role="status" hidden></p>
+          </div>
+          <div>
+            <h3 data-l="領取明細|领取明细|Payout details"></h3>
+            <dl class="dl-list compact">
+              <div><dt id="lump-label" data-l="當時一次性領取|当时一次性领取|Lump-sum cash received"></dt><dd id="lump">—</dd></div>
+              <div><dt data-l="剩餘期間每年領取|剩余期间每年领取|Annual cash for remaining years"></dt><dd id="remaining-cash">—</dd></div>
+              <div><dt data-l="剩餘年數|剩余年数|Years remaining"></dt><dd id="remaining-years">—</dd></div>
+              <div><dt data-l="單利期間每年金額（對照）|单利期间每年金额（对照）|Annual simple-interest cash (reference)"></dt><dd id="phase-yearly-reference">—</dd></div>
+              <div id="prior-withdraw-result" hidden><dt data-l="此前一次領取金額|此前一次领取金额|Earlier lump-sum cash received"></dt><dd id="prior-cash">—</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3 data-l="同一期收益比較|同一期收益比较|Interest over the five-year term"></h3>
+            <dl class="dl-list compact">
+              <div><dt data-l="整期單利收益（對照）|整期单利收益（对照）|Total simple interest (reference)"></dt><dd id="simple-total">—</dd></div>
+              <div><dt data-l="全期複利收益|全期复利收益|Total compound interest"></dt><dd id="compound-total">—</dd></div>
+            </dl>
+            <dl class="cost"><dt data-l="相較全期複利的名目收益差額|相较全期复利的名义收益差额|Nominal difference from full compounding"></dt><dd id="withdraw-cost">—</dd></dl>
+          </div>
+        </div>
+        <div class="maturity-section">
+          <h3 data-l="週期到期後的安排|周期到期后的安排|Options at term maturity"></h3>
+          <p id="maturity-note" class="description"></p>
+          <div class="maturity-grid">
+            <article><h4 data-l="計畫結束|计划结束|End the plan"></h4><dl><dt id="maturity-exit-label"></dt><dd id="maturity-exit">—</dd></dl></article>
+            <article><h4 data-l="續約累積|续约累积|Continue accumulation"></h4><dl><dt data-l="再累積五年後的本金|再累积五年后的本金|Principal after another five years"></dt><dd id="maturity-renew">—</dd></dl></article>
+            <article><h4 data-l="進入領取期|进入领取期|Enter payout phase"></h4><dl><dt data-l="保留本金|保留本金|Retained principal"></dt><dd id="maturity-principal">—</dd><dt data-l="年度現金流|年度现金流|Annual cash flow"></dt><dd id="maturity-annual">—</dd><dt data-l="約當每月現金流|约当每月现金流|Monthly cash flow equivalent"></dt><dd id="maturity-monthly">—</dd></dl></article>
+          </div>
+        </div>
+      </div>
+    </details>
+    <details id="retained" class="card fold">
+      <summary data-l="期末資產與財富保留|期末资产与财富保留|Ending assets and retained wealth"></summary>
+      <div class="fold-content">
+        <dl class="wealth-grid" id="end-details">
+          <div><dt data-l="期末預估保留本金|期末预估保留本金|Estimated ending principal"></dt><dd id="retained-principal">—</dd></div>
+          <div><dt data-l="累計已領現金流|累计已领现金流|Total cash received"></dt><dd id="retained-cash">—</dd></div>
+          <div><dt data-l="兩者未折現合計|两者未折现合计|Combined value (undiscounted)"></dt><dd id="retained-total">—</dd></div>
+        </dl>
+        <p class="description" data-l="合計為期末本金與各年度已領取現金流的名目加總，未計入時間價值或再投資。|合计为期末本金与各年度已领取现金流的名义加总，未计入时间价值或再投资。|The total adds ending principal and nominal cash received. It does not account for time value or reinvestment."></p>
+        <p class="description" data-l="計算保留完整精度。首頁金額可能取整，明細與報告保留兩位小數。|计算保留完整精度。首页金额可能取整，明细与报告保留两位小数。|Calculations use unrounded values. Home figures may be rounded to whole units; details and reports show two decimals."></p>
+        <details class="trust-note"><summary data-l="信託特殊安排（適用時）|信托特殊安排（适用时）|Special trust arrangements, if applicable"></summary><p class="description" data-l="若用於信託規劃，受益人、返還金額及是否於週期屆滿給付，均依適用契約而定。|若用于信托规划，受益人、返还金额及是否于周期届满给付，均依适用合同而定。|For trust planning, beneficiaries, return amounts, and any payment at term maturity depend on the applicable agreement."></p></details>
+      </div>
+    </details>
+    <details id="real-analysis" class="card fold" hidden>
+      <summary data-l="通膨與今日購買力|通胀与今天的购买力|Inflation and today’s purchasing power"></summary>
+      <div class="fold-content">
+        <div class="inflation-chart">
+          <canvas id="inflation-plot" role="img" aria-describedby="inflation-description"></canvas>
+          <div class="chart-key chart-legend">
+            <span><i class="key-nominal"></i><span data-l="名目年度領取金額|名义年度领取金额|Nominal annual payout"></span></span>
+            <span><i class="key-real"></i><span data-l="年度領取金額的今日購買力|年度领取金额的今天购买力|Annual payout in today’s money"></span></span>
+          </div>
+          <p id="inflation-description" class="sr-only"></p>
+        </div>
+        <dl class="dl-list compact">
+          <div><dt data-l="進入領取期時的年度現金流購買力|进入领取期时的年度现金流购买力|Annual cash flow in today’s money at payout entry"></dt><dd id="real-entry">—</dd></div>
+          <div><dt data-l="首次年度給付的購買力|首次年度给付的购买力|First annual payment in today’s money"></dt><dd id="real-first">—</dd></div>
+          <div><dt data-l="最後一次年度給付的購買力|最后一次年度给付的购买力|Last annual payment in today’s money"></dt><dd id="real-last">—</dd></div>
+          <div><dt data-l="期末本金購買力|期末本金购买力|Ending principal in today’s money"></dt><dd id="real-principal">—</dd></div>
+          <div><dt data-l="歷年現金流累計購買力|历年现金流累计购买力|Total cash received in today’s money"></dt><dd id="real-cash">—</dd></div>
+        </dl>
+      </div>
+    </details>
+    <details id="annual-details" class="card fold">
+      <summary data-l="年度試算明細|年度试算明细|Year-by-year detail"></summary>
+      <div class="fold-content">
+        <div class="section-head"><p class="help" data-l="年度現金流採年末給付。點擊圖表或查看此表可核對各年結果。|年度现金流采用年末给付。点击图表或查看此表可核对各年结果。|Cash flows are paid at year-end. Inspect each year on the chart or in this table."></p><button class="reset" id="download-csv" type="button" data-l="下載 CSV|下载 CSV|Download CSV"></button></div>
+        <div class="table-wrap annual-table" tabindex="0" role="region" data-label="年度試算明細表，可橫向捲動|年度试算明细表，可横向滚动|Year-by-year detail, horizontally scrollable"><table><thead id="annual-head"></thead><tbody id="annual-body"></tbody></table></div>
+      </div>
+    </details>
+  </section>
+  <section id="disclaimer" class="disclaimer section" aria-labelledby="disclaimer-heading">
+    <h2 id="disclaimer-heading" data-l="免責聲明|免责声明|Disclaimer"></h2>
+    <p data-l="本工具僅供財務規劃、金融數學試算及教育參考。所有試算結果均基於使用者設定的假設條件，不代表任何金融產品的實際表現、預期收益，亦不構成收益或本金保證。|本工具仅供财务规划、金融数学试算及教育参考。所有试算结果均基于用户设置的假设条件，不代表任何金融产品的实际表现、预期收益，也不构成收益或本金保证。|This tool is for financial planning, mathematical modeling, and education. Results use the assumptions you enter. They do not represent any financial product’s actual performance or expected return and do not guarantee returns or principal."></p>
+    <p data-l="本模型假設累積期間的收益按指定方式再投入，領取期間的現金流按指定本金及收益率計算，且不消耗本金。實際情況可能受到市場波動、費用、稅務、通貨膨脹、匯率、流動性、交易對手信用及履約能力等因素影響。|本模型假设累积期间的收益按指定方式再投入，领取期间的现金流按指定本金及收益率计算，且不消耗本金。实际情况可能受到市场波动、费用、税务、通货膨胀、汇率、流动性、交易对手信用及履约能力等因素影响。|The model assumes that earnings are reinvested as specified during accumulation and that payout cash flows are calculated from the specified principal and return without drawing down principal. Actual outcomes can be affected by market volatility, fees, taxes, inflation, exchange rates, liquidity, and counterparty credit and performance."></p>
+    <p data-l="本工具不構成任何投資、金融、稅務或法律建議，亦不構成金融產品的要約、招攬或推薦。投資涉及風險，包括本金損失的可能性。使用者不應僅依據本工具的試算結果作出財務或投資決策。|本工具不构成任何投资、金融、税务或法律建议，也不构成金融产品的要约、招揽或推荐。投资涉及风险，包括本金损失的可能性。用户不应仅依据本工具的试算结果作出财务或投资决策。|This tool does not provide investment, financial, tax, or legal advice, or offer, solicit, or recommend any financial product. Investing involves risk, including possible loss of principal. Do not rely solely on these results to make financial or investment decisions."></p>
+    <p data-l="試算在此瀏覽器內完成。選擇分享時，連結會包含您選擇分享的試算參數，取得連結的人可查看及還原情境。|试算在此浏览器内完成。选择分享时，链接会包含您选择分享的试算参数，获得链接的人可查看并还原情景。|Calculations run in this browser. When you choose to share, the link includes the scenario inputs you share. Anyone with the link can read them and restore the scenario."></p>
+  </section>
+  <noscript><p class="small-error">請啟用 JavaScript 才能試算。 / 请启用 JavaScript 才能试算。 / Enable JavaScript to calculate.</p></noscript>
+</main>
+<dialog id="share-dialog" aria-labelledby="share-title">
+  <div class="dialog-body">
+    <h2 id="share-title" data-l="分享 WealthFlow 情境|分享 WealthFlow 情景|Share a WealthFlow scenario"></h2>
+    <p data-l="分享連結包含本金、利率、年期、年齡及已填進階參數。任何取得連結的人都能讀取這些資料。請確認可公開後再建立連結。|分享链接包含本金、利率、年期、年龄及已填进阶参数。任何获得链接的人都能读取这些资料。请确认可公开后再创建链接。|The link includes principal, rate, term, age, and any advanced inputs you entered. Anyone with the link can read those values. Create the link only if you are comfortable disclosing them."></p>
+    <button class="reset share-button" id="confirm-share" type="button" data-l="確認並建立連結|确认并创建链接|Confirm and create link"></button>
+    <div id="share-output" hidden>
+      <label for="share-link" data-l="情境連結|情景链接|Scenario link"></label>
+      <div class="control"><input id="share-link" readonly></div>
+      <button class="reset" id="copy-link" type="button" data-l="複製連結|复制链接|Copy link"></button>
+    </div>
+    <button class="reset" id="close-share" type="button" data-l="關閉|关闭|Close"></button><p id="share-feedback" class="help" role="status"></p>
+  </div>
+</dialog>
+<div id="print-report" class="print-report" hidden></div>
+
+
+<script>
+"use strict";
+
+const finance = (() => {
+  const cycleYears = 5;
+  const limits = Object.freeze({
+    amount: 1e12, rate: 1000, inflation: 100, years: 100, horizon: 200, age: 150
+  });
+  const notices = Object.freeze({ rate: 0.15, horizon: 60, result: 1e12 });
+  const balance = (principal, rate, years) => principal * (1 + rate) ** years;
+  const purchasingPower = (value, inflation, year) => value / (1 + inflation) ** year;
+  const meets = (actual, goal) => actual >= goal || (goal > 0 && actual / goal >= 1 - 4 * Number.EPSILON);
+
+  function project(principal, growthRate, payoutRate, growthYears, payoutYears, inflation = null, detailed = false) {
+    const accumulated = balance(principal, growthRate, growthYears);
+    const annual = accumulated * payoutRate;
+    const cash = payoutYears === null ? null : annual * payoutYears;
+    const endYear = payoutYears === null ? null : growthYears + payoutYears;
+    const model = {
+      balance: accumulated, annual, monthly: annual / 12, cash, endYear,
+      ten: annual * 10, twenty: annual * 20,
+      multiple: principal === 0 ? null : (1 + growthRate) ** growthYears,
+      ratio: principal === 0 ? null : (1 + growthRate) ** growthYears * payoutRate * 100,
+      combined: cash === null ? null : accumulated + cash,
+      real: null, rows: null
+    };
+    model.parts = cash === null ? null : { initial: principal, growth: accumulated - principal, paid: cash };
+    const paidCount = payoutYears ?? 0;
+    const realCashAt = (year) => purchasingPower(annual, inflation, year);
+    if (inflation !== null && endYear !== null) {
+      model.real = {
+        entry: realCashAt(growthYears),
+        first: paidCount ? realCashAt(growthYears + 1) : null,
+        last: paidCount ? realCashAt(endYear) : null,
+        principal: purchasingPower(accumulated, inflation, endYear),
+        cash: 0, combined: 0
+      };
+      for (let paid = 1; paid <= paidCount; paid++) model.real.cash += realCashAt(growthYears + paid);
+      model.real.combined = model.real.principal + model.real.cash;
+    }
+    if (detailed && endYear !== null) {
+      let realCash = 0;
+      model.rows = Array.from({ length: endYear + 1 }, (_, year) => {
+        const phase = year === 0 ? "start" : year <= growthYears ? "growth" : "payout";
+        const opening = balance(principal, growthRate, Math.min(Math.max(0, year - 1), growthYears));
+        const closing = balance(principal, growthRate, Math.min(year, growthYears));
+        const received = phase === "payout" ? annual : 0;
+        const earnings = phase === "growth" ? opening * growthRate : received;
+        const cumulative = Math.max(0, year - growthYears) * annual;
+        if (inflation !== null && phase === "payout") realCash += realCashAt(year);
+        const realHeld = inflation === null ? null : purchasingPower(closing, inflation, year);
+        return {
+          year, phase, opening, earnings, reinvested: phase === "growth" ? earnings : 0,
+          received, cash: cumulative, held: closing, total: closing + cumulative,
+          realReceived: inflation === null ? null : purchasingPower(received, inflation, year),
+          realHeld, realCash: inflation === null ? null : realCash,
+          realTotal: inflation === null ? null : realHeld + realCash
+        };
+      });
+    }
+    return model;
+  }
+
+  function requiredYears(principal, growthRate, payoutRate, goal) {
+    if (goal === 0) return 0;
+    if (principal === null || growthRate === null || payoutRate === null) return null;
+    if (principal === 0 || payoutRate === 0) return "impossible";
+    if (meets(principal * payoutRate, goal)) return 0;
+    if (growthRate === 0) return "impossible";
+    if (!meets(balance(principal, growthRate, limits.years) * payoutRate, goal)) return "outside";
+    let low = 0;
+    let high = limits.years;
+    while (high - low > 1) {
+      const middle = Math.floor((high + low) / 2);
+      if (meets(balance(principal, growthRate, middle) * payoutRate, goal)) high = middle;
+      else low = middle;
+    }
+    return high;
+  }
+
+  function combinedRate(principal, years, goal) {
+    if (goal === 0) return 0;
+    if (principal === null || years === null) return null;
+    if (principal === 0) return "impossible";
+    let low = 0;
+    let high = limits.rate / 100;
+    if (!meets(balance(principal, high, years) * high, goal)) return "outside";
+    for (let n = 0; n < 70; n++) {
+      const middle = (low + high) / 2;
+      if (balance(principal, middle, years) * middle >= goal) high = middle;
+      else low = middle;
+    }
+    return high * 100;
+  }
+
+  function solveTarget(principal, growthRate, payoutRate, years, goal, split) {
+    const output = { balance: null, initial: null, gap: null, years: null, common: null, growth: null, payout: null, outsideCapital: false };
+    if (goal === null) return output;
+    if (goal === 0) {
+      output.balance = 0;
+      output.initial = 0;
+    } else if (payoutRate > 0) {
+      const needed = goal / payoutRate;
+      const opening = growthRate === null || years === null ? null : goal / (payoutRate * (1 + growthRate) ** years);
+      output.balance = Number.isFinite(needed) ? needed : null;
+      output.initial = Number.isFinite(opening) ? opening : null;
+      output.outsideCapital = !Number.isFinite(needed) || (opening !== null && !Number.isFinite(opening));
+    }
+    if (output.initial !== null && principal !== null) output.gap = output.initial - principal;
+    output.years = requiredYears(principal, growthRate, payoutRate, goal);
+    if (!split) {
+      output.common = combinedRate(principal, years, goal);
+      return output;
+    }
+    if (goal === 0) {
+      output.growth = output.payout = 0;
+      return output;
+    }
+    if (principal !== null && years !== null) {
+      if (payoutRate !== null) {
+        const atZero = principal * payoutRate;
+        if (meets(atZero, goal)) output.growth = 0;
+        else if (principal === 0 || payoutRate === 0 || years === 0) output.growth = "impossible";
+        else if (!meets(balance(principal, limits.rate / 100, years) * payoutRate, goal)) output.growth = "outside";
+        else output.growth = Math.max(0, Math.expm1((Math.log(goal) - Math.log(principal) - Math.log(payoutRate)) / years) * 100);
+      }
+      if (growthRate !== null) {
+        const accumulated = balance(principal, growthRate, years);
+        if (accumulated === 0) output.payout = "impossible";
+        else if (!meets(accumulated * limits.rate / 100, goal)) output.payout = "outside";
+        else output.payout = goal / accumulated * 100;
+      }
+    }
+    return output;
+  }
+
+  function cycle(opening, growthRate, payoutRate, withdrawalYear, priorWithdrawalYear = 0) {
+    const earlyYear = withdrawalYear < cycleYears ? withdrawalYear : priorWithdrawalYear;
+    const early = earlyYear > 0;
+    const perYear = opening * growthRate;
+    const remaining = cycleYears - withdrawalYear;
+    const simple = perYear * cycleYears;
+    const compound = opening * Math.expm1(cycleYears * Math.log1p(growthRate));
+    const endPrincipal = early ? opening : balance(opening, growthRate, cycleYears);
+    return {
+      early, earlyYear, previouslyReceived: early ? perYear * earlyYear : 0,
+      lump: remaining ? perYear * withdrawalYear : early ? perYear : compound,
+      perYear, remaining, remainingCash: remaining ? perYear : 0, simple, compound,
+      cost: early ? Math.max(0, compound - simple) : 0,
+      endPrincipal, renewed: balance(endPrincipal, growthRate, cycleYears),
+      annual: payoutRate === null ? null : endPrincipal * payoutRate,
+      monthly: payoutRate === null ? null : endPrincipal * payoutRate / 12
+    };
+  }
+
+  function compareYears(terms, principal, growthRate, payoutRate, age, payoutYears, horizon, inflation) {
+    return terms.map((years) => {
+      const duration = horizon === null ? payoutYears : horizon - years;
+      const applicable = duration === null || duration >= 0;
+      const value = !applicable || [principal, growthRate, payoutRate].includes(null)
+        ? null : project(principal, growthRate, payoutRate, years, duration, inflation);
+      return {
+        years, duration, age: age === null ? null : age + years, applicable, value,
+        annual: value && duration > 0 ? value.annual : null,
+        loadable: Boolean(value && duration >= 1 && duration <= limits.years)
+      };
+    });
+  }
+
+  return { limits, notices, cycleYears, balance, project, solveTarget, cycle, compareYears, meets };
+})();
+
+if (typeof module !== "undefined" && module.exports) module.exports = finance;
+
+"use strict";
+const $ = (id) => document.getElementById(id);
+const periods = [0, 5, 10, 15, 20, 25, 30];
+const currencies = ["USD", "CNY", "HKD", "TWD", "SGD", "EUR", "GBP", "JPY", "CAD", "AUD", "CHF", "MYR", "UNIT"];
+const languages = ["zh-Hant", "zh-Hans", "en"];
+const form = $("parameters");
+const chart = $("growth-chart");
+const tooltip = $("chart-tooltip");
+const limits = finance.limits;
+const modelVersion = "2.2";
+const defaults = {
+  principal: "1,000,000", rate: "8", "custom-years": "12", "payout-years": "20", age: "50",
+  currency: "USD", "target-amount": "200,000", "target-unit": "annual", s1: "6", s2: "8", s3: "10",
+  "phase-mode": "auto", "phase-period": "1", "chart-axis": "age", "prior-withdraw": "0",
+  "growth-rate": "8", "payout-rate": "8", inflation: "2", "sensitivity-mode": "growth",
+  "compare-mode": "payout", "compare-unit": "years", "compare-years": "30", "compare-age": "80",
+  "chart-basis": "nominal"
+};
+const defaultChecks = { "split-rate": false, "inflation-on": false };
+const amountFormat = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const wholeFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+const normalFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 8 });
+const percentFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+const inputFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 20 });
+let locale = "zh-Hant";
+let languageIndex = 0;
+let current = null;
+let chartState = null;
+let activeYear = null;
+let chartBounds = null;
+let manualPhase = "";
+let scenarioDate = today();
+
+function today() {
+  const now = new Date();
+  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, "0")).join("-");
+}
+
+function t(values) {
+  return values.split("|")[languageIndex];
+}
+
+function setText(id, text) {
+  $(id).textContent = text;
+}
+
+function showMessage(id, message) {
+  const node = $(id);
+  if (node.textContent !== message) node.textContent = message;
+  node.hidden = !message;
+}
+
+function localize() {
+  document.documentElement.lang = locale;
+  document.title = "WealthFlow | " + t("財富現金流規劃|财富现金流规划|Cash Flow Planning");
+  const brandDescription = t("WealthFlow 是獨立、中立的複利增值與長期現金流規劃工具，適用於退休、財富累積、財務自由、家庭現金流及資產傳承。|WealthFlow 是独立、中立的复利增值与长期现金流规划工具，适用于退休、财富积累、财务自由、家庭现金流及资产传承。|WealthFlow is an independent compound-growth and long-term cash flow planning tool for retirement, wealth building, financial independence, household cash flow, and estate planning.");
+  const brandTagline = t("讓時間累積財富，讓財富創造現金流。|让时间积累财富，让财富创造现金流。|Compound Growth. Sustainable Cash Flow.");
+  const brandLocale = t("zh_TW|zh_CN|en_US");
+  const brandMetadata = {
+    'meta[name="description"]': brandDescription,
+    'meta[property="og:title"]': document.title,
+    'meta[property="og:description"]': brandTagline + " " + brandDescription,
+    'meta[property="og:image:alt"]': document.title,
+    'meta[property="og:locale"]': brandLocale
+  };
+  for (const [selector, value] of Object.entries(brandMetadata)) {
+    document.querySelector(selector).setAttribute("content", value);
+  }
+  for (const element of document.querySelectorAll("[data-l]")) element.textContent = t(element.dataset.l);
+  for (const element of document.querySelectorAll("[data-label]")) element.setAttribute("aria-label", t(element.dataset.label));
+  const currencyNames = new Intl.DisplayNames([locale], { type: "currency" });
+  const currencySelect = $("currency");
+  const code = currencySelect.value || defaults.currency;
+  currencySelect.replaceChildren(...currencies.map((value) => new Option(
+    value === "UNIT" ? t("自訂單位|自定义单位|Custom unit") : value + " · " + currencyNames.of(value), value
+  )));
+  currencySelect.value = code;
+}
+
+function numberText(value) {
+  if (!Number.isFinite(value)) return "—";
+  return Math.abs(value) >= 1e13 ? value.toExponential(4) : amountFormat.format(value === 0 ? 0 : value);
+}
+
+function fullMoney(value) {
+  return Number.isFinite(value) ? amountFormat.format(value) : "—";
+}
+
+function money(id, value, whole = false) {
+  const item = $(id);
+  item.dataset.precise = numberText(value);
+  item.textContent = whole && Number.isFinite(value) && Math.abs(value) < 1e10
+    ? wholeFormat.format(value) : numberText(value);
+  if (item.closest("#current-results")) {
+    const length = item.textContent.length;
+    if (length > 9) item.style.setProperty("--amount-fit", String(Math.max(.65, 9 / length)));
+    else item.style.removeProperty("--amount-fit");
+  }
+  if (Number.isFinite(value)) item.title = amountFormat.format(value) + " " + current.currency;
+  else item.removeAttribute("title");
+}
+
+function rateText(value, format = percentFormat) {
+  if (!Number.isFinite(value)) return "—";
+  return (Math.abs(value) >= 1e11 ? value.toExponential(4) : format.format(value)) + "%";
+}
+
+function termText(value) {
+  return value + t(" 年| 年| yr");
+}
+
+function ageText(value) {
+  return value === null ? "—" : value + t(" 歲| 岁| yr");
+}
+
+function cleanNumber(raw) {
+  return raw.trim().replace(/，/g, ",").replace(/．/g, ".")
+    .replace(/[０-９]/g, (digit) => String(digit.charCodeAt(0) - 65296));
+}
+
+function parseNumeric(raw, { min = 0, max = limits.amount, optional = false, integer = false } = {}) {
+  const text = cleanNumber(raw);
+  const pattern = /^(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?|\.\d+)$/;
+  const value = pattern.test(text) ? Number(text.replace(/,/g, "")) : NaN;
+  if (Number.isFinite(value) && value >= min && value <= max && (!integer || Number.isInteger(value))) return value;
+  return optional && text === "" ? null : undefined;
+}
+
+function numeric(id, { min = 0, max = limits.amount, optional = false, integer = false } = {}) {
+  const input = $(id);
+  const value = parseNumeric(input.value, { min, max, optional, integer });
+  input.setAttribute("aria-invalid", String(value === undefined));
+  return value ?? null;
+}
+
+function selected(name) {
+  return document.querySelector('input[name="' + name + '"]:checked')?.value;
+}
+
+function selectRadio(name, value) {
+  const radio = [...document.querySelectorAll('input[name="' + name + '"]')].find((item) => item.value === String(value));
+  if (radio) radio.checked = true;
+}
+
+function makeChoices(container, name, values, defaultValue) {
+  for (const value of values) {
+    const label = document.createElement("label");
+    label.className = "choice";
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = name;
+    input.value = value;
+    input.defaultChecked = value === defaultValue;
+    const caption = document.createElement("span");
+    if (value === "custom") caption.dataset.l = "自訂|自定义|Custom";
+    else if (name === "years" && value === 0) caption.dataset.l = "0 · 即領|0 · 即领|0 · Now";
+    else caption.textContent = value;
+    label.append(input, caption);
+    $(container).append(label);
+  }
+}
+
+async function copyText(value) {
+  try {
+    await navigator.clipboard.writeText(value);
+  } catch {
+    const text = document.createElement("textarea");
+    text.value = value;
+    text.style.position = "fixed";
+    text.style.opacity = "0";
+    ($("share-dialog").open ? $("share-dialog") : document.body).append(text);
+    text.select();
+    const copied = document.execCommand("copy");
+    text.remove();
+    if (!copied) window.prompt(t("選取並複製以下文字|选取并复制以下文字|Select and copy this text"), value);
+    return copied;
+  }
+  return true;
+}
+
+
+"use strict";
+
+const chartColors = {
+  principal: "#123D32", growth: "#5B9781", payout: "#D7BD78",
+  payoutInk: "#876522", comparison: "#A8B9AF", real: "#50786F", grid: "#DDE7DF", text: "#4C6057"
+};
+
+function axisLabel(value) {
+  if (value >= 1e11 || (value > 0 && value < 0.01)) return value.toExponential(1);
+  if (languageIndex === 2) {
+    if (value >= 1e9) return percentFormat.format(value / 1e9) + "B";
+    if (value >= 1e6) return percentFormat.format(value / 1e6) + "M";
+    if (value >= 1e3) return percentFormat.format(value / 1e3) + "K";
+  } else {
+    if (value >= 1e8) return percentFormat.format(value / 1e8) + t("億|亿|B");
+    if (value >= 1e4) return percentFormat.format(value / 1e4) + t("萬|万|K");
+  }
+  return percentFormat.format(value);
+}
+
+function scaleFor(values) {
+  const absolute = Math.max(0, ...values);
+  if (!absolute) return { max: 1, ticks: [0] };
+  const target = Math.max(1e-100, absolute / 3);
+  const step = 10 ** Math.floor(Math.log10(target));
+  const interval = ([1, 2, 2.5, 5, 10].find((part) => part * step >= target) ?? 10) * step;
+  const count = Math.ceil(absolute / interval);
+  return { max: interval * count, ticks: Array.from({ length: count + 1 }, (_, index) => interval * index) };
+}
+
+function timelineDate(year, state = chartState) {
+  if (state.ageAxis) return ageText(state.age + year);
+  return year === 0 ? t("投入時|投入时|At investment") : termText(year);
+}
+
+function chartMilestones(state) {
+  return [
+    [t("開始投入|开始投入|Start investment"), 0],
+    [t("進入領取期|进入领取期|Enter payout phase"), state.years],
+    [t("首次年度給付|首次年度给付|First annual payment"), state.years + 1],
+    [t("規劃結束|规划结束|Planning end"), state.end]
+  ].map(([label, year]) => [label, timelineDate(year, state)]);
+}
+
+function milestoneText() {
+  return chartState ? chartMilestones(chartState).map(([label, when]) => label + " " + when).join(" · ") : "";
+}
+
+function prepareChart(state) {
+  const { model, years, age, currency, inflation } = state;
+  $("chart-basis-control").hidden = inflation === null;
+  const real = inflation !== null && $("chart-basis").value === "real";
+  chartBounds = null;
+  chartState = model?.rows ? {
+    data: model.rows, years, end: model.endYear, age, currency, real, ageAxis: $("chart-axis").value === "age" && age !== null
+  } : null;
+  chart.setAttribute("aria-label", $("chart-heading").textContent);
+  const description = chartState ? [
+    milestoneText(),
+    t("預估期末本金|预估期末本金|Estimated ending principal") + " " + fullMoney(real ? model.real.principal : model.balance),
+    t("預估年度領取金額|预估年度领取金额|Estimated annual payout") + " " + fullMoney(real ? model.real.first : model.annual) + " " + currency,
+    t("上下兩圖共用時間軸，各自採獨立刻度。按左右方向鍵可查看逐年資料。|上下两图共用时间轴，各自使用独立刻度。按左右方向键可查看逐年数据。|The panels share a timeline and use separate amount scales. Use the arrow keys to inspect each year.")
+  ].join(" · ") : t("請輸入有效的本金、收益率及年期。|请输入有效的本金、收益率及年期。|Enter valid principal, return, and terms.");
+  setText("chart-description", description);
+  $("chart-milestones").replaceChildren(...(chartState ? chartMilestones(chartState).map(([label, when]) => resultPair(label, when)) : []));
+  if (chartState && activeYear !== null) activeYear = Math.min(chartState.end, activeYear);
+  drawChart();
+}
+
+function chartSurface(canvas, width, height, resolution) {
+  canvas.width = Math.round(width * resolution);
+  canvas.height = Math.round(height * resolution);
+  const ctx = canvas.getContext("2d");
+  ctx.scale(resolution, resolution);
+  ctx.font = '11px "Segoe UI", "Microsoft YaHei", sans-serif';
+  ctx.lineJoin = "round";
+  return ctx;
+}
+
+function drawGrid(ctx, scale, left, right, top, bottom) {
+  const y = (value) => bottom - value / scale.max * (bottom - top);
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+  ctx.lineWidth = 1;
+  for (const tick of scale.ticks) {
+    const at = y(tick);
+    ctx.fillStyle = chartColors.text;
+    ctx.fillText(axisLabel(tick), left - 6, at);
+    ctx.strokeStyle = chartColors.grid;
+    ctx.beginPath();
+    ctx.moveTo(left, at);
+    ctx.lineTo(right, at);
+    ctx.stroke();
+  }
+  ctx.textBaseline = "alphabetic";
+  return y;
+}
+
+function trace(ctx, values, x, y) {
+  ctx.moveTo(x(0), y(values[0]));
+  for (let index = 1; index < values.length; index++) ctx.lineTo(x(index), y(values[index]));
+}
+
+function paintTimeline(ctx, width, height, state, focus = null) {
+  const { data, years, end, currency, real } = state;
+  const held = data.map((row) => real ? row.realHeld : row.held);
+  const paid = data.map((row) => real ? row.realReceived : row.received);
+  const upper = scaleFor(held);
+  const lower = scaleFor(paid);
+  const left = Math.max(36, ...[...upper.ticks, ...lower.ticks].map((value) => ctx.measureText(axisLabel(value)).width + 9));
+  const right = width - 13;
+  const x = (year) => left + (right - left) * year / end;
+  const panel1 = { top: 25, bottom: Math.round((height - 61) * 0.53) + 23 };
+  const panel2 = { top: panel1.bottom + 37, bottom: height - 24 };
+  const boundary = x(years);
+  const first = x(years + 1);
+  ctx.textAlign = "left";
+  ctx.fillStyle = chartColors.text;
+  ctx.fillText(t("本金成長與保留|本金增长与保留|Principal growth and retention") + " · " + currency, left, 15);
+  ctx.fillText(t("每年領取金額|每年领取金额|Annual payouts") + " · " + currency, left, panel2.top - 10);
+  for (const { top, bottom } of [panel1, panel2]) {
+    ctx.fillStyle = "#EDF5EF";
+    ctx.fillRect(left, top, boundary - left, bottom - top);
+    ctx.fillStyle = "#F7F3E7";
+    ctx.fillRect(boundary, top, right - boundary, bottom - top);
+  }
+  ctx.textAlign = "center";
+  ctx.fillStyle = chartColors.text;
+  for (const [from, to, label] of [
+    [left, boundary, t("累積期|累积期|Accumulation")],
+    [boundary, right, t("領取期|领取期|Payout phase")]
+  ]) {
+    if (to - from >= ctx.measureText(label).width + 8) ctx.fillText(label, (from + to) / 2, panel1.bottom + 14);
+  }
+  const yHeld = drawGrid(ctx, upper, left, right, panel1.top, panel1.bottom);
+  const yPaid = drawGrid(ctx, lower, left, right, panel2.top, panel2.bottom);
+  ctx.beginPath();
+  trace(ctx, held, x, yHeld);
+  ctx.lineTo(right, panel1.bottom);
+  ctx.lineTo(left, panel1.bottom);
+  ctx.closePath();
+  ctx.fillStyle = "#5B978133";
+  ctx.fill();
+  ctx.beginPath();
+  trace(ctx, held, x, yHeld);
+  ctx.lineWidth = 2.25;
+  ctx.strokeStyle = chartColors.principal;
+  ctx.stroke();
+  const barWidth = Math.min(16, (right - left) / end * 0.68);
+  ctx.fillStyle = chartColors.payout;
+  for (const [year, value] of paid.entries()) {
+    if (value > 0) {
+      const y = yPaid(value);
+      ctx.fillRect(x(year) - barWidth / 2, y, barWidth, panel2.bottom - y);
+    }
+  }
+  for (const { top, bottom } of [panel1, panel2]) {
+    if (years > 0) {
+      ctx.beginPath();
+      ctx.moveTo(boundary, top);
+      ctx.lineTo(boundary, bottom);
+      ctx.setLineDash([3, 4]);
+      ctx.strokeStyle = "#668576";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.fillStyle = chartColors.payoutInk;
+    ctx.fillRect(first - 1.5, top - 1, 3, 4);
+  }
+  const steps = Math.min(end, width < 500 ? 3 : 6);
+  ctx.fillStyle = chartColors.text;
+  for (let step = 0; step <= steps; step++) {
+    const year = Math.round(step / steps * end);
+    ctx.textAlign = step === 0 ? "left" : step === steps ? "right" : "center";
+    ctx.fillText(timelineDate(year, state), x(year), height - 7);
+  }
+  if (focus !== null) {
+    const at = x(focus);
+    for (const { top, bottom } of [panel1, panel2]) {
+      ctx.beginPath();
+      ctx.moveTo(at, top);
+      ctx.lineTo(at, bottom);
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = chartColors.text;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    for (const [vertical, color] of [[yHeld(held[focus]), chartColors.principal], [yPaid(paid[focus]), chartColors.payoutInk]]) {
+      ctx.beginPath();
+      ctx.arc(at, vertical, 3.7, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+  }
+  return { left, right };
+}
+
+function drawChart() {
+  const { width, height } = chart.getBoundingClientRect();
+  if (!width || !height) return;
+  const ctx = chartSurface(chart, width, height, Math.min(devicePixelRatio || 1, 3));
+  if (!chartState) {
+    ctx.textAlign = "center";
+    ctx.fillStyle = chartColors.text;
+    ctx.fillText(t("輸入有效條件後顯示時間軸|输入有效条件后显示时间轴|Enter valid inputs to display the timeline"), width / 2, height / 2);
+    tooltip.hidden = true;
+    delete chart.dataset.payoutBars;
+    return;
+  }
+  chartBounds = paintTimeline(ctx, width, height, chartState, activeYear);
+  chart.dataset.axisStart = chartBounds.left.toFixed(2);
+  chart.dataset.axisEnd = chartBounds.right.toFixed(2);
+  chart.dataset.payoutBars = chartState.data.filter(({ received }) => received > 0).length;
+  if (activeYear === null) {
+    tooltip.hidden = true;
+    return;
+  }
+  const row = chartState.data[activeYear];
+  const phase = activeYear === chartState.years
+    ? (row.year === 0 ? t("投入並進入領取期|投入并进入领取期|Invest and enter payout") : t("累積期結束，進入領取期|累积期结束，进入领取期|Accumulation ends; payout phase begins"))
+    : phaseText(row.phase);
+  const lines = [
+    timelineDate(activeYear) + " · " + phase,
+    t("當年期末本金|当年期末本金|Closing principal") + " " + fullMoney(row.held),
+    t("當年領取金額|当年领取金额|Payout this year") + " " + fullMoney(row.received),
+    t("累計已領取金額|累计已领取金额|Cumulative payouts") + " " + fullMoney(row.cash)
+  ];
+  if (row.realHeld !== null) {
+    lines.push(t("今日購買力|今天的购买力|In today’s money") + " · " + chartState.currency,
+      t("期末本金|期末本金|Principal") + " " + fullMoney(row.realHeld),
+      t("當年／累計領取|当年／累计领取|This year / cumulative") + " " + fullMoney(row.realReceived) + " / " + fullMoney(row.realCash));
+  } else lines[0] += " · " + chartState.currency;
+  tooltip.hidden = false;
+  tooltip.dataset.year = activeYear;
+  tooltip.textContent = lines.join("\n");
+  const at = chartBounds.left + activeYear / chartState.end * (chartBounds.right - chartBounds.left);
+  const w = tooltip.offsetWidth;
+  tooltip.style.left = Math.max(0, Math.min(at < width * 0.55 ? at + 10 : at - w - 10, width - w)) + "px";
+  tooltip.style.top = "34px";
+}
+
+function reportTimeline() {
+  const canvas = document.createElement("canvas");
+  if (!chartState) return "";
+  const ctx = chartSurface(canvas, 760, 326, 1.6);
+  paintTimeline(ctx, 760, 326, chartState);
+  return canvas.toDataURL("image/png");
+}
+
+function pointAt(event) {
+  if (!chartState || !chartBounds) return;
+  const chartX = event.clientX - chart.getBoundingClientRect().left;
+  const fraction = Math.min(1, Math.max(0, (chartX - chartBounds.left) / (chartBounds.right - chartBounds.left)));
+  const year = Math.round(fraction * chartState.end);
+  if (year === activeYear) return;
+  activeYear = year;
+  drawChart();
+}
+
+function clearChartFocus() {
+  if (activeYear === null) return;
+  activeYear = null;
+  setText("chart-announcement", "");
+  drawChart();
+}
+
+function compositionGraphic(state) {
+  const root = block("div", "", "wealth-breakdown");
+  const { model, currency } = state;
+  if (!model?.parts) {
+    root.append(block("p", t("輸入有效條件後顯示財富成果。|输入有效条件后显示财富成果。|Enter valid inputs to show wealth composition."), "table-note"));
+    return root;
+  }
+  const { initial, growth, paid } = model.parts;
+  const total = model.combined;
+  const proportion = (value) => total > 0 ? value / total * 100 : 0;
+  const track = block("div", "", "composition-track");
+  track.setAttribute("aria-hidden", "true");
+  const retained = block("div", "", "composition-retained");
+  retained.style.width = proportion(model.balance) + "%";
+  const segment = (kind, value, base = total) => {
+    const part = block("span", "", "part-" + kind);
+    part.style.width = (base > 0 ? value / base * 100 : 0) + "%";
+    return part;
+  };
+  retained.append(segment("initial", initial, model.balance), segment("growth", growth, model.balance));
+  track.append(retained, segment("paid", paid));
+  const label = block("div", "", "composition-total");
+  label.append(block("span", t("名目合計|名义合计|Nominal total")), block("strong", numberText(total) + " " + currency));
+  root.dataset.nominalTotal = total;
+  const notes = block("div", "", "composition-legend");
+  const key = (kind, labelText, amount) => {
+    const item = block("div", "", "composition-key");
+    const description = block("span");
+    description.append(block("i", "", "part-" + kind), document.createTextNode(labelText));
+    const value = block("strong", numberText(amount) + " · " + (total > 0 ? rateText(proportion(amount), amountFormat) : "—"));
+    value.title = fullMoney(amount) + " " + currency;
+    item.dataset.amount = amount;
+    item.append(description, value);
+    return item;
+  };
+  const retainedKeys = block("div", "", "retained-keys");
+  retainedKeys.append(
+    block("p", t("期末預估保留本金|期末预估保留本金|Estimated ending principal"), "group-caption"),
+    key("initial", t("原始投入本金|原始投入本金|Initial principal"), initial),
+    key("growth", t("複利累積收益|复利累积收益|Compounded gains"), growth));
+  const payouts = block("div", "", "paid-key");
+  payouts.append(key("paid", t("累計已領取金額|累计已领取金额|Cumulative payouts received"), paid));
+  notes.append(retainedKeys, payouts);
+  root.append(label, track, notes);
+  return root;
+}
+
+function barTrack(ratio, name) {
+  const track = block("span", "", "finance-bar-track");
+  track.setAttribute("aria-hidden", "true");
+  const fill = block("span", "", "finance-bar-fill " + name);
+  fill.style.width = (ratio * 100) + "%";
+  track.append(fill);
+  return track;
+}
+
+function comparisonBars(state, printed) {
+  const list = block("div", "", "comparison-bars");
+  if (state.comparison.invalid) return list;
+  const models = state.comparison.models.filter(({ annual }) => annual !== null);
+  const highest = Math.max(0, ...models.map(({ annual }) => annual));
+  for (const item of models) {
+    const bar = block(printed ? "div" : "button", "", "comparison-bar");
+    const active = item.years === state.years && item.duration === state.payoutYears;
+    bar.dataset.term = item.years;
+    bar.dataset.selected = String(active);
+    if (!printed) {
+      bar.type = "button";
+      bar.disabled = !item.loadable;
+      bar.setAttribute("aria-pressed", String(active));
+      if (!item.loadable) bar.title = comparisonReason(item);
+    }
+    const description = block("span", "", "comparison-bar-label");
+    description.append(block("strong", termText(item.years)));
+    if (item.age !== null) description.append(block("small", ageText(item.age)));
+    const amount = block("strong", numberText(item.annual), "comparison-bar-amount");
+    amount.title = fullMoney(item.annual) + " " + state.currency;
+    bar.append(description, barTrack(highest > 0 ? item.annual / highest : 0, "bar-payout"), amount);
+    list.append(bar);
+  }
+  return list;
+}
+
+function renderSensitivityVisual() {
+  if (!$("sensitivity").open || !current?.sensitivity) return;
+  const results = current.sensitivity.results.filter(({ model }) => model);
+  $("sensitivity-visual").replaceChildren(...(results.length === 0 ? [] : [
+    ["balance", t("累積後本金|累积后本金|Accumulated principal"), "bar-principal"],
+    ["annual", t("年度領取金額|年度领取金额|Annual payout"), "bar-payout"]
+  ].map(([metric, heading, style]) => {
+    const group = block("section", "", "sensitivity-bars");
+    group.append(block("h3", heading + " · " + current.currency));
+    const maximum = Math.max(0, ...results.map(({ model }) => model[metric]));
+    for (const { value, model } of results) {
+      const row = block("div", "", "sensitivity-bar");
+      row.append(block("span", rateText(value)), barTrack(maximum > 0 ? model[metric] / maximum : 0, style), block("strong", numberText(model[metric])));
+      group.append(row);
+    }
+    return group;
+  })));
+}
+
+function drawInflation() {
+  const canvas = $("inflation-plot");
+  const { width, height } = canvas.getBoundingClientRect();
+  if (!$("real-analysis").open || !width || !height) return;
+  const ctx = chartSurface(canvas, width, height, Math.min(devicePixelRatio || 1, 3));
+  const rows = current?.model?.real
+    ? current.model.rows.filter(({ phase }) => phase === "payout") : [];
+  setText("inflation-description", !rows.length
+    ? t("請先輸入有效的通膨及試算條件。|请输入有效的通胀及试算条件。|Enter valid inflation and scenario inputs.")
+    : choose(t("首次至最後一次年度給付|首次至最后一次年度给付|From first to last annual payment"),
+      fullMoney(rows[0].realReceived) + " → " + fullMoney(rows.at(-1).realReceived) + " " + current.currency));
+  canvas.setAttribute("aria-label", t("名目年度領取金額與今日購買力|名义年度领取金额与今天购买力|Annual payouts and purchasing power"));
+  if (!rows.length) {
+    ctx.textAlign = "center";
+    ctx.fillStyle = chartColors.text;
+    ctx.fillText($("inflation-description").textContent, width / 2, height / 2);
+    return;
+  }
+  const nominal = rows.map(({ received }) => received);
+  const real = rows.map(({ realReceived }) => realReceived);
+  const scale = scaleFor([...nominal, ...real]);
+  const left = Math.max(33, ...scale.ticks.map((value) => ctx.measureText(axisLabel(value)).width + 8));
+  const right = width - 13;
+  const x = (index) => rows.length > 1 ? left + index / (rows.length - 1) * (right - left) : (left + right) / 2;
+  const y = drawGrid(ctx, scale, left, right, 13, height - 22);
+  for (const [values, stroke, dash] of [[nominal, chartColors.payoutInk, []], [real, chartColors.real, [5, 4]]]) {
+    ctx.beginPath();
+    trace(ctx, values, x, y);
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 2.1;
+    ctx.setLineDash(dash);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    for (const i of new Set([0, values.length - 1])) {
+      ctx.beginPath();
+      ctx.arc(x(i), y(values[i]), 2.8, 0, Math.PI * 2);
+      ctx.fillStyle = stroke;
+      ctx.fill();
+    }
+  }
+  const ageAxis = $("chart-axis").value === "age" && current.age !== null;
+  for (const i of new Set([0, rows.length - 1])) {
+    ctx.textAlign = rows.length === 1 ? "center" : i === 0 ? "left" : "right";
+    ctx.fillStyle = chartColors.text;
+    ctx.fillText(timelineDate(rows[i].year, { ageAxis, age: current.age }), x(i), height - 5);
+  }
+}
+
+"use strict";
+
+const choose = (...parts) => parts.join(" · ");
+const atypicalText = () => t("此為非典型長期財務假設，結果僅具有數學模擬意義。|这是非典型长期财务假设，结果仅具有数学模拟意义。|These are atypical long-term assumptions. The results are mathematical illustrations.");
+const phaseText = (phase) => ({
+  start: t("起始投入|起始投入|Initial investment"),
+  growth: t("複利累積|复利累积|Accumulation"),
+  payout: t("現金流領取|现金流领取|Payout")
+})[phase];
+
+function parseSettings() {
+  const principal = numeric("principal");
+  const split = $("split-rate").checked;
+  $("rate").readOnly = split;
+  $("rate-control").hidden = split;
+  setText("rate-label", split
+    ? t("已啟用分階段收益率|已启用分阶段收益率|Phase-specific returns enabled")
+    : t($("rate-label").dataset.l));
+  $("split-controls").hidden = !split;
+  const mainRate = split ? null : numeric("rate", { max: limits.rate });
+  const enteredGrowth = split ? numeric("growth-rate", { max: limits.rate }) : mainRate;
+  const enteredPayout = split ? numeric("payout-rate", { max: limits.rate }) : mainRate;
+  if (split) $("rate").setAttribute("aria-invalid", "false");
+  else for (const id of ["growth-rate", "payout-rate"]) $(id).setAttribute("aria-invalid", "false");
+  const growthRate = enteredGrowth === null ? null : enteredGrowth / 100;
+  const payoutRate = enteredPayout === null ? null : enteredPayout / 100;
+  const age = numeric("age", { max: limits.age, integer: true, optional: true });
+  const custom = selected("years") === "custom";
+  $("custom-control").hidden = !custom;
+  const years = custom ? numeric("custom-years", { max: limits.years, integer: true }) : Number(selected("years"));
+  if (!custom) $("custom-years").setAttribute("aria-invalid", "false");
+  const payoutYears = numeric("payout-years", { min: 1, max: limits.years, integer: true });
+  const inflationOn = $("inflation-on").checked;
+  const enteredInflation = inflationOn ? numeric("inflation", { max: limits.inflation }) : null;
+  const inflation = enteredInflation === null ? null : enteredInflation / 100;
+  $("inflation-controls").hidden = !inflationOn;
+  if (!inflationOn) $("inflation").setAttribute("aria-invalid", "false");
+  const currency = $("currency").value === "UNIT" ? t("單位|单位|Units") : $("currency").value;
+  const model = [principal, growthRate, payoutRate, years].includes(null)
+    ? null : finance.project(principal, growthRate, payoutRate, years, payoutYears, inflation, true);
+  setText("rate-help", split
+    ? choose(t("累積期|累积期|Accumulation") + " " + rateText(enteredGrowth), t("領取期|领取期|Payout") + " " + rateText(enteredPayout))
+    : t("同一淨收益率用於兩個階段，模型不另扣費用。|同一净收益率用于两个阶段，模型不另扣费用。|The same net rate applies in both phases. No further fee deduction is modeled."));
+  const errors = [];
+  if (principal === null) errors.push(t("本金須在 0 至 1 兆之間。|本金须在 0 至 1 万亿之间。|Principal must be between 0 and 1 trillion."));
+  if (growthRate === null || payoutRate === null) {
+    errors.push(t("假設年化淨收益率須在 0% 至 {n}% 之間。|假设年化净收益率须在 0% 至 {n}% 之间。|Assumed net annual returns must be between 0% and {n}%.").replace("{n}", limits.rate));
+  }
+  if (years === null) errors.push(t("累積期須為 0–100 的整數。|累积期须为 0–100 的整数。|Accumulation must be 0–100 whole years."));
+  if (payoutYears === null) errors.push(t("領取期須為 1–100 的整數。|领取期须为 1–100 的整数。|Payout must be 1–100 whole years."));
+  if ($("age").getAttribute("aria-invalid") === "true") errors.push(t("年齡可留空，或填寫 0–150 的整數。|年龄可留空，或填写 0–150 的整数。|Age may be blank or a whole number from 0 to 150."));
+  if (inflationOn && inflation === null) errors.push(t("年通膨率須在 0% 至 100% 之間。|年通胀率须在 0% 至 100% 之间。|Annual inflation must be between 0% and 100%."));
+  showMessage("main-error", errors.join(" "));
+  return { principal, split, enteredGrowth, enteredPayout, growthRate, payoutRate, age, years, payoutYears, currency, inflationOn, enteredInflation, inflation, model, valid: errors.length === 0 };
+}
+
+function renderResults(state) {
+  const { model, years, age, payoutYears, currency } = state;
+  $("chart-axis").querySelector('[value="age"]').disabled = age === null;
+  if (age === null && $("chart-axis").value === "age") $("chart-axis").value = "year";
+  document.querySelectorAll("[data-currency]").forEach((item) => { item.textContent = currency; });
+  setText("scenario-tag", choose(t("累積 {a} 年、領取 {b} 年|累积 {a} 年、领取 {b} 年|{a} yr grow, {b} yr payout")
+    .replace("{a}", years ?? "—").replace("{b}", payoutYears ?? "—"), currency));
+  const values = {
+    balance: "balance", yearly: "annual", monthly: "monthly", "cash-total": "cash",
+    "end-principal": "balance", "wealth-total": "combined", "ten-total": "ten", "twenty-total": "twenty",
+    "retained-principal": "balance", "retained-cash": "cash", "retained-total": "combined"
+  };
+  const whole = new Set(["balance", "yearly", "cash-total", "end-principal", "wealth-total"]);
+  for (const [id, metric] of Object.entries(values)) money(id, model?.[metric], whole.has(id));
+  setText("multiple", model?.multiple == null ? "—" : numberText(model.multiple) + "×");
+  setText("annual-ratio", rateText(model?.ratio));
+  setText("cumulative-label", payoutYears === null
+    ? t("累計領取金額|累计领取金额|Cumulative payouts")
+    : t("{n} 年累計領取金額|{n} 年累计领取金额|Cumulative payouts over {n} years").replace("{n}", payoutYears));
+  const entry = age === null || years === null ? null : age + years;
+  setText("entry-label", age === null ? t("進入領取期時間|进入领取期时间|Payout phase entry") : t($("entry-label").dataset.l));
+  setText("first-label", age === null ? t("首次年度給付時間|首次年度给付时间|First annual payment") : t($("first-label").dataset.l));
+  setText("start-age", age === null ? elapsedLabel(years) : ageText(entry));
+  setText("first-age", years === null || payoutYears === null ? "—" : age === null ? elapsedLabel(years + 1) : ageText(entry + 1));
+  const real = model?.real;
+  $("real-analysis").hidden = !state.inflationOn;
+  for (const name of ["entry", "first", "last", "principal", "cash"]) money("real-" + name, real?.[name]);
+  showMessage("hero-real", state.inflationOn
+    ? t("首次年度給付的今日購買力|首次年度给付的今天购买力|First annual payment in today’s money") + " " + numberText(real?.first) + " " + currency : "");
+  const { notices } = finance;
+  const extreme = state.growthRate > notices.rate || state.payoutRate > notices.rate ||
+    model?.endYear > notices.horizon || model?.combined > notices.result;
+  showMessage("extreme-note", extreme ? atypicalText() : "");
+  const longValues = ["yearly", "monthly", "balance", "cash-total", "wealth-total"].filter((id) => {
+    const value = model?.[values[id]];
+    return Number.isFinite(value) && value >= 1e10;
+  });
+  $("full-values").hidden = longValues.length === 0;
+  $("full-value-list").replaceChildren(...longValues.map((id) =>
+    resultPair($(id).previousElementSibling.textContent, amountFormat.format(model[values[id]]) + " " + currency)));
+}
+
+function resultPair(label, value) {
+  const row = document.createElement("div");
+  const title = document.createElement("dt");
+  const output = document.createElement("dd");
+  title.textContent = label;
+  output.textContent = value;
+  row.append(title, output);
+  return row;
+}
+
+function elapsedLabel(year) {
+  if (year === null) return "—";
+  return year === 0
+    ? t("投入時|投入时|At investment")
+    : t("投入後第 {n} 年|投入后第 {n} 年|Year {n} after investment").replace("{n}", year);
+}
+
+const notStarted = () => t("尚未開始領取|尚未开始领取|Payout not started");
+function comparisonReason(item, invalid = false) {
+  if (invalid || !item.value && item.applicable) return t("請確認試算條件。|请确认试算条件。|Check the scenario inputs.");
+  if (!item.applicable) return t("不適用：累積期超出總規劃年期。|不适用：累积期超出总规划年期。|Not applicable: accumulation exceeds the planning horizon.");
+  if (item.duration === 0) return t("0 年領取，僅供比較，主試算至少須領取 1 年。|0 年领取，仅供比较，主试算至少须领取 1 年。|Comparison only: the main scenario requires at least one payout year.");
+  if (item.duration > limits.years) return t("領取年期超過 100 年，僅供比較。|领取年期超过 100 年，仅供比较。|Comparison only: payout exceeds the 100-year input limit.");
+  return "";
+}
+
+function loadComparison(item) {
+  if (!item?.loadable || current.comparison.invalid) return;
+  selectRadio("years", periods.includes(item.years) ? item.years : "custom");
+  if (!periods.includes(item.years)) $("custom-years").value = item.years;
+  $("payout-years").value = item.duration;
+  render();
+}
+
+function renderComparison(state) {
+  const { principal, growthRate, payoutRate, age, payoutYears, years, inflation } = state;
+  const endMode = $("compare-mode").value === "end";
+  $("compare-end-controls").hidden = !endMode;
+  $("compare-unit").querySelector('[value="age"]').disabled = age === null;
+  if (age === null && $("compare-unit").value === "age") $("compare-unit").value = "years";
+  const byAge = $("compare-unit").value === "age";
+  $("compare-years-control").hidden = byAge;
+  $("compare-age-control").hidden = !byAge;
+  const endInput = byAge ? "compare-age" : "compare-years";
+  const endValue = endMode ? numeric(endInput, { integer: true, min: byAge ? age : 0, max: (byAge ? age : 0) + limits.horizon }) : null;
+  for (const id of ["compare-age", "compare-years"]) if (!endMode || id !== endInput) $(id).setAttribute("aria-invalid", "false");
+  const horizon = endMode && endValue !== null ? endValue - (byAge ? age : 0) : null;
+  const invalid = endMode && horizon === null;
+  showMessage("compare-error", invalid
+    ? t("總規劃年期須為 0–200 整年，結束年齡不得早於投入年齡。|总规划年期须为 0–200 整年，结束年龄不得早于投入年龄。|Enter 0–200 whole planning years. Ending age cannot precede starting age.") : "");
+  const terms = [...new Set([...periods, ...(years === null ? [] : [years])])].sort((a, b) => a - b);
+  const models = finance.compareYears(terms, principal, growthRate, payoutRate, age, invalid ? null : payoutYears, horizon, inflation);
+  $("comparison-real-head").hidden = !state.inflationOn;
+  setText("compare-entry-head", age === null ? t("進入領取期時間|进入领取期时间|Payout phase entry") : t($("compare-entry-head").dataset.l));
+  setText("comparison-total-label", !endMode && payoutYears !== null
+    ? t("領取 {n} 年現金流|领取 {n} 年现金流|Cash over {n} years").replace("{n}", payoutYears)
+    : t("累計已領現金流|累计已领现金流|Total cash received"));
+  $("zero-ratio-note").hidden = principal !== 0;
+  const rows = [];
+  for (const item of models) {
+    const term = item.years;
+    const active = term === years && item.duration === payoutYears && !invalid;
+    const model = invalid ? null : item.value;
+    const row = document.createElement("tr");
+    row.dataset.term = term;
+    row.dataset.loadable = String(item.loadable && !invalid);
+    row.dataset.selected = String(active);
+    const heading = document.createElement("th");
+    heading.scope = "row";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "table-choice";
+    button.dataset.term = term;
+    button.textContent = termText(term);
+    button.setAttribute("aria-pressed", String(active));
+    button.disabled = !item.loadable || invalid;
+    heading.append(button);
+    const reason = comparisonReason(item, invalid);
+    if (reason && item.applicable && !invalid && item.duration !== null) {
+      heading.append(block("small", reason, "comparison-reason"));
+    }
+    row.append(heading);
+    if (!item.applicable) {
+      const cell = row.insertCell();
+      cell.colSpan = state.inflationOn ? 10 : 9;
+      cell.className = "empty-row";
+      cell.textContent = reason;
+    } else {
+      const received = model && item.duration === 0
+        ? t("尚無已領現金流|尚无已领现金流|No cash received yet") : numberText(model?.cash);
+      const wait = model && item.duration === 0;
+      const values = [
+        age === null ? elapsedLabel(term) : ageText(item.age), numberText(model?.balance),
+        wait ? notStarted() : numberText(model?.annual), wait ? "—" : rateText(model?.ratio),
+        wait ? notStarted() : numberText(model?.monthly), received, invalid || item.duration === null ? "—" : termText(item.duration),
+        numberText(model?.balance), numberText(model?.combined)
+      ];
+      if (state.inflationOn) values.push(numberText(model?.real?.combined));
+      for (const value of values) row.insertCell().textContent = value;
+    }
+    rows.push(row);
+  }
+  $("comparison-body").replaceChildren(...rows);
+  state.comparison = { endMode, byAge, endValue, horizon, models, invalid };
+  const shown = !invalid && models.some(({ annual }) => annual !== null);
+  $("comparison-bars").replaceChildren(comparisonBars(state, false));
+  showMessage("comparison-bars-note", shown ? "" : t("在選定期間內沒有可比較的年度領取金額。|在选定期间内没有可比较的年度领取金额。|There are no annual payouts to compare within the selected period."));
+  if (horizon > finance.notices.horizon && $("extreme-note").hidden) showMessage("extreme-note", atypicalText());
+}
+
+function solutionText(value, format) {
+  if (value === "outside") return t("超出試算範圍|超出试算范围|Outside model range");
+  if (value === "impossible") return t("無法達成|无法达到|Not attainable");
+  if (typeof value !== "number") return "—";
+  return format(value);
+}
+
+function renderTarget(state) {
+  const amount = numeric("target-amount", { optional: true });
+  const annualTarget = amount === null ? null : amount * ($("target-unit").value === "monthly" ? 12 : 1);
+  const { principal, growthRate, payoutRate, years, model, split } = state;
+  const target = finance.solveTarget(principal, growthRate, payoutRate, years, annualTarget, split);
+  state.target = { amount, annualTarget, ...target };
+  money("annual-target", annualTarget);
+  money("target-balance", target.balance);
+  money("target-principal", target.initial);
+  const gap = target.gap;
+  money("target-gap", gap === null ? null : Math.abs(gap));
+  setText("gap-label", gap !== null && gap >= 0.005 ? t("還需投入|还需投入|Additional principal needed")
+    : gap !== null && gap <= -0.005 ? t("目前投入超出目標|当前投入超出目标|Current principal above target")
+      : t("與目前投入的差額|与当前投入的差额|Difference from current principal"));
+  setText("target-years", solutionText(target.years, termText));
+  const reference = (value) => rateText(Math.ceil(value * 100) / 100, amountFormat);
+  $("target-common-row").hidden = split;
+  $("target-growth-row").hidden = !split;
+  $("target-payout-row").hidden = !split;
+  setText("target-rate", solutionText(target.common, reference));
+  setText("target-growth-rate", solutionText(target.growth, reference));
+  setText("target-payout-rate", solutionText(target.payout, reference));
+  const precision = [
+    [target.common, t("共同收益率|共同收益率|Shared return")],
+    [target.growth, t("累積期|累积期|Accumulation")],
+    [target.payout, t("領取期|领取期|Payout")]
+  ].filter(([value]) => typeof value === "number");
+  $("target-precision").hidden = precision.length === 0;
+  setText("precise-rates", precision.map(([value, label]) => label + " " + rateText(value, normalFormat)).join(" · "));
+  showMessage("target-error", $("target-amount").getAttribute("aria-invalid") === "true"
+    ? t("目標金額須在 0 至 1 兆之間。|目标金额须在 0 至 1 万亿之间。|Enter a target between 0 and 1 trillion.") : "");
+  let status = "";
+  if (annualTarget !== null && model && finance.meets(model.annual, annualTarget)) {
+    status = t("目前情境已達目標。|当前情景已达目标。|The current scenario meets the target.");
+  } else if (annualTarget > 0 && payoutRate === 0) {
+    status = t("領取期收益率為 0%，增加本金或累積年期也無法達成正數目標。|领取期收益率为 0%，增加本金或累积年期也无法达到正数目标。|A 0% payout return cannot generate a positive target, even with more capital or time.");
+  } else if (principal === 0 && annualTarget > 0) {
+    status = t("初始本金為 0。達成正數目標需要投入本金。|初始本金为 0。达到正数目标需要投入本金。|A positive target requires a positive initial deposit.");
+  } else if (target.outsideCapital) {
+    status = t("以目前的假設收益率反推，所需本金超出可表示的範圍。|以当前假设收益率反推，所需本金超出可表示的范围。|At the assumed return, the required capital is outside the representable range.");
+  }
+  showMessage("target-status", status);
+}
+
+function renderSensitivity(state) {
+  const mode = state.split ? $("sensitivity-mode").value : "both";
+  $("sensitivity-mode-control").hidden = !state.split;
+  $("sensitivity-real-head").hidden = !state.inflationOn;
+  const variables = {
+    growth: t("調整累積期收益率；領取期維持|调整累积期收益率；领取期保持|Vary accumulation return. Fixed payout return:") + " " + rateText(state.enteredPayout),
+    payout: t("調整領取期收益率；累積期維持|调整领取期收益率；累积期保持|Vary payout return. Fixed accumulation return:") + " " + rateText(state.enteredGrowth),
+    both: t("同一情境收益率套用於累積及領取兩階段。|同一情景收益率用于累积和领取两个阶段。|Each scenario rate applies to both accumulation and payout.")
+  };
+  const invalid = [];
+  const results = [];
+  const rows = [];
+  for (const id of ["s1", "s2", "s3"]) {
+    const value = numeric(id, { max: limits.rate, optional: true });
+    if ($(id).getAttribute("aria-invalid") === "true") invalid.push(id.slice(1));
+    if (value === null) continue;
+    const { principal, years, payoutYears, inflation, growthRate, payoutRate } = state;
+    const growth = mode === "payout" ? growthRate : value / 100;
+    const payout = mode === "growth" ? payoutRate : value / 100;
+    const model = [principal, years, growth, payout].includes(null) ? null : finance.project(principal, growth, payout, years, payoutYears, inflation);
+    results.push({ value, model });
+    const row = document.createElement("tr");
+    const heading = document.createElement("th");
+    heading.scope = "row";
+    heading.textContent = rateText(value);
+    row.append(heading);
+    for (const metric of ["balance", "annual", "monthly", "cash", "combined"]) row.insertCell().textContent = numberText(model?.[metric]);
+    if (state.inflationOn) row.insertCell().textContent = numberText(model?.real?.combined);
+    rows.push(row);
+  }
+  if (!rows.length) {
+    const row = document.createElement("tr");
+    const cell = row.insertCell();
+    cell.colSpan = state.inflationOn ? 7 : 6;
+    cell.className = "empty-row";
+    cell.textContent = t("輸入收益率後即可比較。|输入收益率后即可比较。|Enter a return to show a comparison.");
+    rows.push(row);
+  }
+  const unusual = results.some(({ value, model }) => value / 100 > finance.notices.rate || model?.combined > finance.notices.result);
+  setText("sensitivity-context", variables[mode] + (unusual ? " " + atypicalText() : ""));
+  $("sensitivity-body").replaceChildren(...rows);
+  showMessage("sensitivity-error", invalid.length
+    ? t("收益率 {n} 須在 0% 至 {max}% 之間。|收益率 {n} 须在 0% 至 {max}% 之间。|Return {n} must be 0%–{max}%.").replace("{n}", invalid.join(", ")).replace("{max}", limits.rate) : "");
+  state.sensitivity = { description: variables[mode], results };
+  renderSensitivityVisual();
+}
+
+function renderWithdrawal(state) {
+  const phaseSelect = $("phase-period");
+  const maxPhase = Math.max(1, Math.ceil((state.years ?? 0) / finance.cycleYears));
+  const phase = Math.min(maxPhase, Math.max(1, Number(phaseSelect.value) || 1));
+  const phaseStart = (phase - 1) * finance.cycleYears;
+  if (phaseSelect.options.length !== maxPhase || phaseSelect.dataset.locale !== locale) {
+    phaseSelect.replaceChildren(...Array.from({ length: maxPhase }, (_, i) =>
+      new Option(t("第 {n} 期|第 {n} 期|Term {n}").replace("{n}", i + 1), i + 1)));
+    phaseSelect.value = phase;
+    phaseSelect.dataset.locale = locale;
+  }
+  const auto = $("phase-mode").value === "auto";
+  const input = $("phase-principal");
+  const wasAuto = input.readOnly;
+  input.readOnly = auto;
+  phaseSelect.disabled = !auto;
+  const opening = state.principal === null || state.growthRate === null
+    ? null : finance.balance(state.principal, state.growthRate, phaseStart);
+  if (auto) {
+    input.value = opening === null ? "" : numberText(opening);
+    input.setAttribute("aria-invalid", "false");
+  } else if (wasAuto) {
+    input.value = manualPhase || (opening === null || opening > limits.amount ? "" : numberText(opening));
+  }
+  const base = auto ? opening : numeric("phase-principal");
+  const year = Number(selected("withdraw-year"));
+  const atMaturity = year === finance.cycleYears;
+  $("prior-withdraw-control").hidden = !atMaturity;
+  const prior = atMaturity ? Number($("prior-withdraw").value) : 0;
+  $("prior-withdraw-result").hidden = !prior;
+  const outcome = base === null || state.growthRate === null ? null : finance.cycle(base, state.growthRate, state.payoutRate, year, prior);
+  const values = {
+    lump: "lump", "remaining-cash": "remainingCash", "phase-yearly-reference": "perYear", "prior-cash": "previouslyReceived",
+    "simple-total": "simple", "compound-total": "compound", "withdraw-cost": "cost", "maturity-exit": "endPrincipal",
+    "maturity-renew": "renewed", "maturity-principal": "endPrincipal", "maturity-annual": "annual", "maturity-monthly": "monthly"
+  };
+  for (const [id, key] of Object.entries(values)) money(id, outcome?.[key]);
+  setText("remaining-years", termText(finance.cycleYears - year));
+  setText("lump-label", atMaturity ? prior
+    ? t("到期當年收益（單利）|到期当年收益（单利）|Interest in maturity year (simple)")
+    : t("到期收益（複利）|到期收益（复利）|Interest at maturity (compound)")
+    : t("當時一次性領取|当时一次性领取|Lump-sum cash received"));
+  setText("maturity-exit-label", outcome?.early
+    ? t("期滿退還的剩餘本金（不含已給付收益）|期满退还的剩余本金（不含已给付收益）|Remaining principal returned at maturity (excludes interest paid)")
+    : t("期滿可取回的本息合計|期满可取回的本息合计|Principal and retained interest at maturity"));
+  const autoNote = t("第 {a}–{b} 年。自動計算假設先前各期均正常複利；曾提前領取時，可手動填入實際期初本金。|第 {a}–{b} 年。自动计算假设先前各期均正常复利；曾提前领取时，可手动填写实际期初本金。|Years {a}–{b}. Auto mode assumes prior terms compounded without early withdrawals. Enter opening principal manually if a prior term paid out early.")
+    .replace("{a}", phaseStart + 1).replace("{b}", phaseStart + finance.cycleYears);
+  setText("phase-help", auto ? autoNote : t("使用你輸入的期初本金。|使用你输入的期初本金。|Uses the opening principal you entered."));
+  const note = (outcome?.early
+    ? t("曾提前領取的本期按單利結算，已領現金流不併回期末本金。|曾提前领取的本期按单利结算，已领现金流不计回期末本金。|This term stays on simple interest after an early withdrawal. Prior payouts are excluded from ending principal.")
+    : t("未提前領取的本期完整複利五年，第五年收益仍滾入本金。|未提前领取的本期完整复利五年，第五年收益仍计入本金。|With no early withdrawal, the term compounds for all five years. Year-five earnings are reinvested."))
+    + " " + t("三種安排皆為獨立數學情境。|三种安排均为独立数学情景。|These are independent mathematical scenarios.");
+  setText("maturity-note", note);
+  if (atMaturity && prior && outcome) setText("maturity-note", note + " " + t("第五年當年收益獨立列於領取明細，不併入退還本金。|第五年当年收益单独列在领取明细中，不计入退还本金。|Year-five interest is shown separately in the payout details and is excluded from the returned principal."));
+  showMessage("withdraw-error", !auto && base === null
+    ? t("手動輸入的期初本金須在 0 至 1 兆之間。|手动输入的期初本金须在 0 至 1 万亿之间。|Manual opening principal must be between 0 and 1 trillion.") : "");
+  state.withdrawal = { phase, auto, year, prior, base, outcome, note };
+}
+
+function annualColumns(state) {
+  const columns = [
+    [t("年度|年度|Year"), (row) => row.year],
+    ...(state.age === null ? [] : [[t("年齡|年龄|Age"), (row) => state.age + row.year]]),
+    [t("階段|阶段|Phase"), (row) => phaseText(row.phase)],
+    [t("期初本金|期初本金|Opening principal"), (row) => row.opening],
+    [t("當年投資收益|当年投资收益|Investment earnings"), (row) => row.earnings],
+    [t("當年再投入收益|当年再投入收益|Earnings reinvested"), (row) => row.reinvested],
+    [t("當年領取金額|当年领取金额|Payout this year"), (row) => row.received],
+    [t("累計已領取金額|累计已领取金额|Cumulative payouts"), (row) => row.cash],
+    [t("期末本金|期末本金|Closing principal"), (row) => row.held],
+    [t("本金＋累計領取金額（未折現）|本金＋累计领取金额（未折现）|Principal + cumulative payouts (undiscounted)"), (row) => row.total]
+  ];
+  if (state.inflationOn) columns.push(
+    [t("當年現金流購買力|当年现金流购买力|Cash in today’s money"), (row) => row.realReceived],
+    [t("累計領取金額購買力|累计领取金额购买力|Cumulative payouts in today’s money"), (row) => row.realCash],
+    [t("期末本金購買力|期末本金购买力|Closing principal in today’s money"), (row) => row.realHeld],
+    [t("本金與累計領取金額的購買力合計|本金与累计领取金额的购买力合计|Principal plus cumulative payouts in today’s money"), (row) => row.realTotal]);
+  return columns;
+}
+
+function renderAnnual() {
+  if (!$("annual-details").open) return;
+  const columns = annualColumns(current);
+  const header = document.createElement("tr");
+  for (const [label] of columns) {
+    const cell = document.createElement("th");
+    cell.scope = "col";
+    cell.textContent = label;
+    header.append(cell);
+  }
+  const rows = (current.model?.rows ?? []).map((entry) => {
+    const row = document.createElement("tr");
+    row.dataset.year = entry.year;
+    const phaseIndex = current.age === null ? 1 : 2;
+    for (const [i, [, read]] of columns.entries()) {
+      const value = read(entry);
+      row.insertCell().textContent = i <= phaseIndex ? String(value) : numberText(value);
+    }
+    return row;
+  });
+  if (!rows.length) {
+    const row = document.createElement("tr");
+    const cell = row.insertCell();
+    cell.colSpan = columns.length;
+    cell.className = "empty-row";
+    cell.textContent = t("請先填入有效的試算條件。|请先填写有效的试算条件。|Enter valid scenario inputs first.");
+    rows.push(row);
+  }
+  $("annual-head").replaceChildren(header);
+  $("annual-body").replaceChildren(...rows);
+}
+
+function render() {
+  current = parseSettings();
+  renderResults(current);
+  renderComparison(current);
+  renderTarget(current);
+  renderSensitivity(current);
+  renderWithdrawal(current);
+  prepareChart(current);
+  $("wealth-composition").replaceChildren(compositionGraphic(current));
+  drawInflation();
+  renderAnnual();
+}
+
+"use strict";
+
+function modelAssumptions(state) {
+  const { comparison, sensitivity, withdrawal, target } = state;
+  const amount = (value) => numberText(value) + " " + state.currency;
+  const off = t("關閉|关闭|Off");
+  return [
+    [t("試算日期／模型版本|试算日期／模型版本|Calculation date / Model version"), scenarioDate + " · V" + modelVersion],
+    [t("語言／幣別|语言／币种|Language / Currency"), $("language").selectedOptions[0].textContent + " · " + state.currency],
+    [t("初始投入本金／年齡|初始投入本金／年龄|Initial principal / age"), choose(amount(state.principal), ageText(state.age))],
+    [t("累積／領取年期|累积／领取年期|Accumulation / payout years"), termText(state.years) + " / " + termText(state.payoutYears)],
+    [state.split
+      ? t("累積期／領取期年化淨收益率|累积期／领取期年化净收益率|Net annual return: accumulation / payout")
+      : t("兩階段共用年化淨收益率|两阶段共用年化净收益率|Shared net annual return"),
+      state.split ? rateText(state.enteredGrowth, normalFormat) + " / " + rateText(state.enteredPayout, normalFormat) : rateText(state.enteredGrowth, normalFormat)],
+    [t("通膨假設|通胀假设|Inflation assumption"), state.inflationOn ? rateText(state.enteredInflation, normalFormat) : off],
+    [t("期限比較方式|期限比较方式|Comparison mode"), !comparison.endMode
+      ? t("相同領取年期|相同领取年期|Same payout duration")
+      : t("相同規劃結束時間|相同规划结束时间|Same planning end") + " · " +
+        (comparison.byAge ? ageText(comparison.endValue) : termText(comparison.horizon))],
+    [t("目標金額與週期|目标金额与周期|Target amount and frequency"), choose(amount(target.amount), $("target-unit").selectedOptions[0].textContent)],
+    [t("敏感度假設|敏感度假设|Sensitivity assumptions"), sensitivity.description + " " + sensitivity.results.map(({ value }) => rateText(value)).join(", ")],
+    [t("五年期情境|五年期情景|Five-year scenario"),
+      choose(withdrawal.auto
+        ? t("第 {n} 期自動期初本金|第 {n} 期自动期初本金|Automatic opening principal, term {n}").replace("{n}", withdrawal.phase)
+        : t("手動期初本金|手动期初本金|Manual opening principal"),
+      amount(withdrawal.base), t("第 {n} 年底|第 {n} 年底|End of year {n}").replace("{n}", withdrawal.year),
+      ...(withdrawal.prior ? [t("第 {n} 年曾提前領取|第 {n} 年曾提前领取|Earlier withdrawal in year {n}").replace("{n}", withdrawal.prior)] : []))]
+  ];
+}
+
+function modelResults(state) {
+  const { model } = state;
+  const money = (value) => numberText(value) + " " + state.currency;
+  return [
+    [$("yearly-label").textContent, money(model?.annual)],
+    [$("monthly-label").textContent, money(model?.monthly)],
+    [t("累積後本金|累积后本金|Accumulated principal"), money(model?.balance)],
+    [$("entry-label").textContent, $("start-age").textContent],
+    [$("first-label").textContent, $("first-age").textContent],
+    [t("本金成長倍數|本金增长倍数|Principal multiple"), model?.multiple == null ? "—" : numberText(model.multiple) + "×"],
+    [$("ratio-label").textContent, rateText(model?.ratio)],
+    [$("cumulative-label").textContent, money(model?.cash)],
+    [t("期末保留本金|期末保留本金|Ending principal"), money(model?.balance)],
+    [$("combined-label").textContent, money(model?.combined)],
+    ...(state.inflationOn ? [
+      [t("首次給付的今日購買力|首次给付的今天购买力|First payment in today’s money"), money(model?.real?.first)]
+    ] : [])
+  ];
+}
+
+function textSummary(state) {
+  return [
+    document.title,
+    $("brand-tagline").textContent,
+    ...modelAssumptions(state).map(([label, value]) => label + " " + value),
+    ...modelResults(state).map(([label, value]) => label + " " + value),
+    milestoneText(),
+    $("short-disclaimer").textContent
+  ].join("\n");
+}
+
+function block(tag, content = "", name = "") {
+  const node = document.createElement(tag);
+  if (name) node.className = name;
+  if (content) node.textContent = content;
+  return node;
+}
+
+function reportList(data, name = "") {
+  const list = block("dl", "", "report-list " + name);
+  for (const [label, value] of data) list.append(resultPair(label, value));
+  return list;
+}
+
+function reportTable(headers, rows) {
+  const table = block("table", "", "report-table");
+  const head = table.createTHead().insertRow();
+  for (const text of headers) {
+    const cell = block("th", text);
+    cell.scope = "col";
+    head.append(cell);
+  }
+  const body = table.createTBody();
+  for (const values of rows) {
+    const row = body.insertRow();
+    for (const value of values) row.insertCell().textContent = value;
+  }
+  return table;
+}
+
+function reportPage(title, number) {
+  const page = block("article", "", "report-page");
+  const header = block("header", "", "report-header");
+  header.append(block("strong", "WealthFlow"), block("span", choose("V" + modelVersion, scenarioDate, String(number))));
+  page.append(header, block(number === 1 ? "h1" : "h2", title));
+  return page;
+}
+
+function buildReport() {
+  const report = $("print-report");
+  report.hidden = false;
+  if (!current.valid || !current.model?.rows) {
+    const errorPage = reportPage(t("試算報告|试算报告|Scenario report"), 1);
+    errorPage.append(block("p", t("請修正輸入後再列印。|请修正输入后再打印。|Correct the inputs before printing.")));
+    report.replaceChildren(errorPage);
+    return null;
+  }
+  const state = current;
+  const assumptions = modelAssumptions(state);
+  const overview = reportPage(t("財富現金流試算報告|财富现金流试算报告|Wealth and cash flow report"), 1);
+  overview.append(block("h3", t("試算條件|试算条件|Inputs")), reportList(assumptions.slice(0, 7)));
+  overview.append(block("h3", t("核心結果|核心结果|Core results")), reportList(modelResults(state), "report-core"));
+  const chartImage = block("img", "", "report-chart");
+  chartImage.src = reportTimeline();
+  chartImage.alt = $("chart-description").textContent;
+  overview.append(
+    block("h3", $("chart-heading").textContent + " · " + (chartState?.real
+      ? t("今日購買力|今天的购买力|Today’s purchasing power") : t("名目金額|名义金额|Nominal value"))), chartImage,
+    block("p", milestoneText(), "report-note"),
+    block("h3", $("composition-heading").textContent), compositionGraphic(state),
+    block("p", $("composition-note").textContent, "report-note"),
+    block("p", $("short-disclaimer").textContent, "report-note"));
+  if (!$("extreme-note").hidden) overview.append(block("p", $("extreme-note").textContent, "report-note"));
+
+  const analysis = reportPage(t("期限比較與目標分析|期限比较与目标分析|Term and target analysis"), 2);
+  const headers = [
+    t("累積期|累积期|Grow"), t("領取期|领取期|Payout years"), t("年度領取金額|年度领取金额|Annual payout"),
+    t("已領取金額|已领取金额|Cash received"), t("期末本金|期末本金|Ending principal"), t("名目合計|名义合计|Nominal total")
+  ];
+  if (state.inflationOn) headers.push(t("今日購買力合計|今天的购买力合计|Total in today’s money"));
+  const terms = state.comparison.models.map((item) => {
+    const value = state.comparison.invalid ? null : item.value;
+    const row = [termText(item.years), !item.applicable || item.duration === null || state.comparison.invalid ? "—" : termText(item.duration),
+      !item.applicable ? t("不適用|不适用|Not applicable") : value && item.duration === 0 ? notStarted() : numberText(value?.annual),
+      numberText(value?.cash), numberText(value?.balance), numberText(value?.combined)];
+    if (state.inflationOn) row.push(numberText(value?.real?.combined));
+    return row;
+  });
+  analysis.append(block("h3", $("comparison-heading").textContent), block("p", assumptions[6][1] + " · " + state.currency, "report-note"),
+    comparisonBars(state, true), reportTable(headers, terms));
+  if (state.comparison.invalid) analysis.append(block("p", $("compare-error").textContent, "report-note"));
+  analysis.append(block("h3", $("target").querySelector("summary").textContent));
+  analysis.append(block("p", assumptions[7][0] + " · " + assumptions[7][1], "report-note"));
+  const targetIds = ["annual-target", "target-balance", "target-principal", "target-gap", "target-years",
+    ...(state.split ? ["target-growth-rate", "target-payout-rate"] : ["target-rate"])];
+  analysis.append(reportList(targetIds.map((id) => [$(id).previousElementSibling.textContent, $(id).textContent])));
+  if (!$("target-status").hidden) analysis.append(block("p", $("target-status").textContent, "report-note"));
+  analysis.append(block("p", t("所需收益率是數學達標條件。兩位小數的參考值向上取整。|所需收益率是数学达标条件。两位小数的参考值向上取整。|Required returns are mathematical conditions. Two-decimal reference values are rounded upward."), "report-note"));
+  analysis.append(block("h3", $("sensitivity").querySelector("summary").textContent), block("p", $("sensitivity-context").textContent, "report-note"));
+  const sensitivityHead = [
+    t("情境收益率|情景收益率|Scenario return"), t("累積後本金|累积后本金|Principal"),
+    t("年度領取金額|年度领取金额|Annual payout"), t("累計領取金額|累计领取金额|Cumulative payouts"),
+    t("期末合計|期末合计|Ending total")
+  ];
+  if (state.inflationOn) sensitivityHead.push(t("今日購買力合計|今天的购买力合计|Total in today’s money"));
+  analysis.append(reportTable(sensitivityHead, state.sensitivity.results.map(({ value, model }) => [
+    rateText(value), numberText(model?.balance), numberText(model?.annual), numberText(model?.cash), numberText(model?.combined),
+    ...(state.inflationOn ? [numberText(model?.real?.combined)] : [])
+  ])));
+  if (!$("sensitivity-error").hidden) analysis.append(block("p", $("sensitivity-error").textContent, "report-note"));
+
+  const last = reportPage(t("五年週期、購買力與風險|五年周期、购买力与风险|Five-year term, purchasing power and risk"), 3);
+  last.append(block("h3", $("withdraw").querySelector("summary").textContent), block("p", assumptions[9][1], "report-note"));
+  last.append(reportList(["lump", ...(state.withdrawal.prior ? ["prior-cash"] : []), "remaining-cash", "remaining-years", "simple-total", "compound-total", "withdraw-cost"]
+    .map((id) => [$(id).previousElementSibling.textContent, $(id).textContent])));
+  last.append(block("h3", t("週期到期後的安排|周期到期后的安排|Options at term maturity")), block("p", $("maturity-note").textContent, "report-note"));
+  last.append(reportList(["maturity-exit", "maturity-renew", "maturity-principal", "maturity-annual", "maturity-monthly"]
+    .map((id) => [$(id).previousElementSibling.textContent, $(id).textContent])));
+  if (state.inflationOn) {
+    last.append(block("h3", $("real-analysis").querySelector("summary").textContent));
+    last.append(reportList(["real-entry", "real-first", "real-last", "real-principal", "real-cash"]
+      .map((id) => [$(id).previousElementSibling.textContent, $(id).textContent])));
+  }
+  last.append(block("h3", $("disclaimer-heading").textContent));
+  for (const paragraph of $("disclaimer").querySelectorAll("p")) last.append(block("p", paragraph.textContent, "report-note"));
+  report.replaceChildren(overview, analysis, last);
+  return chartImage;
+}
+
+function downloadAnnualCsv(state) {
+  if (!state.valid || !state.model?.rows) {
+    showMessage("main-error", t("請修正試算條件後再下載明細。|请修正试算条件后再下载明细。|Correct the inputs before downloading the detail."));
+    $("main-error").scrollIntoView({ block: "nearest" });
+    return;
+  }
+  const csvCell = (value) => {
+    if (typeof value === "number") return String(Number(value.toPrecision(15)));
+    if (value == null) return "";
+    return '"' + String(value).replaceAll('"', '""') + '"';
+  };
+  const columns = [...annualColumns(state), [t("幣別|币种|Currency"), () => state.currency]];
+  const lines = [
+    columns.map(([label]) => csvCell(label)).join(","),
+    ...state.model.rows.map((row) => columns.map(([, read]) => csvCell(read(row))).join(","))
+  ];
+  const blob = new Blob(["\ufeff", lines.join("\r\n"), "\r\n"], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "WealthFlow-V" + modelVersion + "-" + scenarioDate + "-" + $("currency").value + ".csv";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+"use strict";
+
+const selects = {
+  currency: currencies, "target-unit": ["annual", "monthly"], "phase-mode": ["auto", "manual"],
+  "chart-axis": ["year", "age"], "chart-basis": ["nominal", "real"], "prior-withdraw": ["0", "1", "2", "3", "4"],
+  "sensitivity-mode": ["growth", "payout", "both"], "compare-mode": ["payout", "end"], "compare-unit": ["years", "age"]
+};
+const rateRules = { max: limits.rate };
+const numericFields = {
+  principal: {}, rate: rateRules, "custom-years": { integer: true, max: limits.years },
+  "payout-years": { integer: true, min: 1, max: limits.years }, age: { optional: true, integer: true, max: limits.age },
+  "target-amount": { optional: true }, s1: { ...rateRules, optional: true }, s2: { ...rateRules, optional: true }, s3: { ...rateRules, optional: true },
+  "growth-rate": rateRules, "payout-rate": rateRules, inflation: { max: limits.inflation },
+  "compare-years": { integer: true, max: limits.horizon }, "compare-age": { integer: true, max: limits.age + limits.horizon },
+  "phase-principal": {}, "phase-period": { integer: true, min: 1, max: Math.ceil(limits.years / finance.cycleYears) }
+};
+
+function snapshot() {
+  const fields = { ...defaults };
+  for (const key of Object.keys(defaults)) {
+    const input = $(key);
+    if (!input.disabled && input.getAttribute("aria-invalid") !== "true") fields[key] = input.value;
+  }
+  if ($("phase-mode").value === "manual") fields["phase-principal"] = $("phase-principal").value;
+  return {
+    version: modelVersion, date: scenarioDate, fields,
+    checks: Object.fromEntries(Object.keys(defaultChecks).map((id) => [id, $(id).checked])),
+    years: selected("years"), withdrawal: selected("withdraw-year"), language: locale
+  };
+}
+
+function decodeSnapshot(encoded) {
+  if (!encoded || encoded.length > 6000) return null;
+  let parsed;
+  try { parsed = JSON.parse(encoded); } catch { return null; }
+  if (!parsed || typeof parsed !== "object" || !parsed.fields || typeof parsed.fields !== "object" || Array.isArray(parsed.fields)) return null;
+  const structured = parsed.version === modelVersion || parsed.version === "2.1";
+  if (!structured && parsed.version !== undefined && parsed.version !== "2" && parsed.version !== "2.0") return null;
+  if (structured && (!parsed.checks || typeof parsed.checks !== "object" || !isDate(parsed.date)
+    || !Object.keys(defaultChecks).every((id) => typeof parsed.checks[id] === "boolean"))) return null;
+  const years = parsed.years ?? (structured ? "" : "10");
+  const withdrawal = parsed.withdrawal ?? (structured ? "" : "3");
+  const language = parsed.language ?? (structured ? "" : "zh-Hant");
+  if (![...periods.map(String), "custom"].includes(years) || !["1", "2", "3", "4", "5"].includes(withdrawal) || !languages.includes(language)) return null;
+  const fields = { ...defaults };
+  const checks = structured ? Object.fromEntries(Object.keys(defaultChecks).map((id) => [id, parsed.checks[id]])) : { ...defaultChecks };
+  if (structured && !Object.keys(defaults).every((id) => Object.hasOwn(parsed.fields, id))) return null;
+  for (const key of [...Object.keys(defaults), "phase-principal"]) {
+    if (!Object.hasOwn(parsed.fields, key)) continue;
+    const value = parsed.fields[key];
+    if (typeof value !== "string" || value.length > 80) return null;
+    if (selects[key] && !selects[key].includes(value)) return null;
+    if (numericFields[key] && parseNumeric(value, numericFields[key]) === undefined) return null;
+    fields[key] = value;
+  }
+  if (fields["phase-mode"] === "manual" && !Object.hasOwn(fields, "phase-principal")) return null;
+  const age = parseNumeric(fields.age, numericFields.age);
+  if (fields["compare-mode"] === "end" && fields["compare-unit"] === "age" && age !== null) {
+    const endingAge = parseNumeric(fields["compare-age"], numericFields["compare-age"]);
+    if (endingAge < age || endingAge - age > limits.horizon) return null;
+  } else if (age === null) {
+    fields["compare-unit"] = "years";
+    fields["chart-axis"] = "year";
+  }
+  return { date: structured ? parsed.date : today(), years, withdrawal, language, fields, checks };
+}
+
+function isDate(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const timestamp = Date.parse(value);
+  return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === value;
+}
+
+function applySnapshot(state) {
+  scenarioDate = state.date;
+  locale = state.language;
+  languageIndex = languages.indexOf(locale);
+  $("language").value = locale;
+  localize();
+  for (const [id, value] of Object.entries(state.fields)) {
+    if (id !== "phase-period" && id !== "phase-principal") $(id).value = value;
+  }
+  for (const [id, value] of Object.entries(state.checks)) $(id).checked = value;
+  if (state.checks["split-rate"] || state.fields["growth-rate"] !== defaults["growth-rate"] || state.fields["payout-rate"] !== defaults["payout-rate"]) {
+    $("split-rate").dataset.initialized = "true";
+  }
+  manualPhase = state.fields["phase-principal"] ?? "";
+  if (state.fields["phase-mode"] === "manual" && !$("phase-principal").readOnly) $("phase-principal").value = manualPhase;
+  selectRadio("years", state.years);
+  selectRadio("withdraw-year", state.withdrawal);
+  render();
+  if ([...$("phase-period").options].some(({ value }) => value === state.fields["phase-period"])) {
+    $("phase-period").value = state.fields["phase-period"];
+    renderWithdrawal(current);
+  }
+}
+
+function validScenario(includeAdvanced = false) {
+  if (current.valid && current.model?.rows && (!includeAdvanced || (!current.comparison.invalid
+    && ["target-amount", "s1", "s2", "s3", "phase-principal"].every((id) => $(id).getAttribute("aria-invalid") !== "true")))) return true;
+  showMessage("action-feedback", t("請先修正標示的試算或進階輸入。|请先修正标示的试算或进阶输入。|Correct the flagged scenario or advanced inputs first."));
+  return false;
+}
+
+makeChoices("term-choices", "years", [...periods, "custom"], 10);
+makeChoices("withdraw-choices", "withdraw-year", [1, 2, 3, 4, 5], 3);
+const errorGroups = {
+  "main-error": ["principal", "rate", "age", "growth-rate", "payout-rate", "inflation", "custom-years", "payout-years"],
+  "compare-error": ["compare-years", "compare-age"], "target-error": ["target-amount"], "sensitivity-error": ["s1", "s2", "s3"],
+  "withdraw-error": ["phase-principal"]
+};
+for (const [error, fields] of Object.entries(errorGroups)) for (const id of fields) {
+  const input = $(id);
+  input.setAttribute("aria-describedby", [input.getAttribute("aria-describedby"), error].filter(Boolean).join(" "));
+}
+localize();
+render();
+const incoming = new URLSearchParams(location.hash.slice(1));
+let sharedArrival = false;
+if (incoming.has("s")) {
+  const state = decodeSnapshot(incoming.get("s"));
+  if (state) {
+    sharedArrival = true;
+    applySnapshot(state);
+    showMessage("action-feedback", t("已載入分享情境。|已加载分享情景。|Shared scenario loaded."));
+  } else {
+    showMessage("action-feedback", t("分享連結的版本或參數無效，已載入範例。|分享链接的版本或参数无效，已加载示例。|The link has invalid inputs or an unsupported version. The example is shown."));
+  }
+}
+
+const compact = matchMedia("(max-width: 880px)");
+const layout = form.parentElement;
+const results = $("current-results");
+
+function applyScenarioLayout() {
+  const focused = document.activeElement;
+  $("adjust-inputs").hidden = !sharedArrival;
+  const first = compact.matches && sharedArrival ? results : form;
+  if (layout.firstElementChild !== first) layout.prepend(first);
+  if (document.activeElement !== focused && layout.contains(focused)) focused.focus({ preventScroll: true });
+}
+
+compact.addEventListener("change", applyScenarioLayout);
+applyScenarioLayout();
+$("adjust-inputs").addEventListener("click", (event) => {
+  event.preventDefault();
+  form.scrollIntoView({ block: "start" });
+  $("principal").focus({ preventScroll: true });
+});
+
+for (const id of ["comparison-bars", "comparison-body"]) {
+  $(id).addEventListener("click", (event) => {
+    const source = event.target.closest("[data-term]");
+    if (!source) return;
+    const term = Number(source.dataset.term);
+    const choice = current.comparison.models.find((item) => item.years === term);
+    if (!choice?.loadable || current.comparison.invalid) return;
+    loadComparison(choice);
+    $(id).querySelector('button[data-term="' + term + '"]')?.focus({ preventScroll: true });
+  });
+}
+
+form.addEventListener("submit", (event) => event.preventDefault());
+document.addEventListener("input", (event) => {
+  if (!event.target.matches("[data-num]")) return;
+  if (event.target.id === "phase-principal" && !event.target.readOnly) manualPhase = event.target.value;
+  render();
+});
+document.addEventListener("change", (event) => {
+  const input = event.target;
+  if (!input.matches("select, input[type=checkbox], input[type=radio]")) return;
+  if (input.id === "language") {
+    locale = input.value;
+    languageIndex = languages.indexOf(locale);
+    localize();
+    showMessage("action-feedback", "");
+  }
+  if (input.id === "split-rate" && input.checked && !input.dataset.initialized) {
+    const validRate = parseNumeric($("rate").value, rateRules);
+    if (validRate !== undefined) $("growth-rate").value = $("payout-rate").value = $("rate").value;
+    input.dataset.initialized = "true";
+  }
+  render();
+});
+document.querySelectorAll("[data-num]").forEach((input) => {
+  input.addEventListener("blur", () => {
+    if (input.readOnly || input.getAttribute("aria-invalid") === "true") return;
+    const text = cleanNumber(input.value);
+    const value = Number(text.replace(/,/g, ""));
+    if (text && (value === 0 || value >= 1e-15)) input.value = inputFormat.format(value);
+  });
+});
+document.querySelectorAll("[data-expand]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    const details = $(link.dataset.expand);
+    details.open = true;
+    details.scrollIntoView({ block: "start" });
+    details.querySelector("summary").focus({ preventScroll: true });
+  });
+});
+$("annual-details").addEventListener("toggle", renderAnnual);
+$("sensitivity").addEventListener("toggle", renderSensitivityVisual);
+$("real-analysis").addEventListener("toggle", drawInflation);
+$("reset-example").addEventListener("click", () => {
+  for (const [key, value] of Object.entries(defaults)) $(key).value = value;
+  for (const [id, value] of Object.entries(defaultChecks)) $(id).checked = value;
+  delete $("split-rate").dataset.initialized;
+  selectRadio("years", 10);
+  selectRadio("withdraw-year", 3);
+  manualPhase = "";
+  scenarioDate = today();
+  activeYear = null;
+  sharedArrival = false;
+  if (new URLSearchParams(location.hash.slice(1)).has("s")) history.replaceState(null, "", location.pathname + location.search);
+  showMessage("action-feedback", "");
+  applyScenarioLayout();
+  render();
+});
+chart.addEventListener("pointermove", (event) => { if (event.pointerType !== "touch") pointAt(event); });
+chart.addEventListener("pointerdown", pointAt);
+chart.addEventListener("pointerleave", (event) => { if (event.pointerType !== "touch") clearChartFocus(); });
+chart.addEventListener("blur", clearChartFocus);
+chart.addEventListener("keydown", (event) => {
+  if (!chartState) return;
+  const moves = { ArrowLeft: (activeYear ?? chartState.end) - 1, ArrowRight: (activeYear ?? 0) + 1, Home: 0, End: chartState.end };
+  if (!Object.hasOwn(moves, event.key)) return;
+  event.preventDefault();
+  activeYear = Math.max(0, Math.min(chartState.end, moves[event.key]));
+  drawChart();
+  setText("chart-announcement", tooltip.textContent);
+});
+new ResizeObserver(drawChart).observe(chart);
+new ResizeObserver(drawInflation).observe($("inflation-plot"));
+
+$("download-csv").addEventListener("click", () => downloadAnnualCsv(current));
+$("copy-summary").addEventListener("click", async () => {
+  if (!validScenario(true)) return;
+  if (await copyText(textSummary(current))) showMessage("action-feedback", t("已複製試算摘要。|已复制试算摘要。|Summary copied."));
+});
+$("print-pdf").addEventListener("click", async () => {
+  if (!validScenario(true)) return;
+  showMessage("action-feedback", t("在列印視窗選擇「另存為 PDF」。|在打印窗口选择“另存为 PDF”。|Choose Save as PDF in the print dialog."));
+  const image = buildReport();
+  if (image?.decode) await image.decode().catch(() => {});
+  window.print();
+});
+window.addEventListener("beforeprint", () => { if ($("print-report").hidden) buildReport(); });
+window.addEventListener("afterprint", () => { $("print-report").hidden = true; });
+
+$("open-share").addEventListener("click", () => {
+  if (!validScenario(true)) return;
+  $("share-output").hidden = true;
+  $("share-link").value = "";
+  setText("share-feedback", "");
+  $("share-dialog").showModal();
+  $("close-share").focus();
+});
+$("close-share").addEventListener("click", () => $("share-dialog").close());
+$("confirm-share").addEventListener("click", () => {
+  const origin = document.querySelector('meta[name="scenario-base"]').content;
+  const url = new URL(location.protocol === "file:" ? origin : location.href);
+  if (!["https:", "http:"].includes(url.protocol)) return;
+  url.search = "";
+  url.hash = new URLSearchParams({ s: JSON.stringify(snapshot()) }).toString();
+  $("share-link").value = url.href;
+  $("share-output").hidden = false;
+  $("share-link").focus();
+  $("share-link").select();
+});
+$("copy-link").addEventListener("click", async () => {
+  if (await copyText($("share-link").value)) setText("share-feedback", t("已複製連結。|已复制链接。|Link copied."));
+});
+
+</script>
+</body>
+</html>
